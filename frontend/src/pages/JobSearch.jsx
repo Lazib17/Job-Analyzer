@@ -145,7 +145,7 @@ export default function JobSearch() {
                         onClick={() => toggleTitle(title)}
                         className={
                           selected
-                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-navy-950'
+                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-ink'
                             : 'rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 hover:border-white/25 hover:text-white'
                         }
                       >
@@ -176,7 +176,7 @@ export default function JobSearch() {
                         onClick={() => toggleCity(city)}
                         className={
                           selected
-                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-navy-950'
+                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-ink'
                             : 'rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 hover:border-white/25 hover:text-white'
                         }
                       >

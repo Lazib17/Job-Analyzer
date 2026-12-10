@@ -6,10 +6,9 @@ export function Input({ className, type, ...props }) {
       type={type}
       data-slot="input"
       className={cn(
-        'flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none md:text-sm',
-        'border-white/10 text-white placeholder:text-white/30',
-        'focus-visible:border-white focus-visible:ring-white/30 focus-visible:ring-[3px]',
-        'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
+        'h-12 w-full min-w-0 rounded-xl border border-white/[0.10] bg-navy-950/70 px-4 text-sm text-white outline-none placeholder:text-white/30',
+        'focus:border-white/30 focus:bg-navy-900/80 focus:shadow-[0_0_0_3px_rgba(255,255,255,0.06)]',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         className
       )}
       {...props}

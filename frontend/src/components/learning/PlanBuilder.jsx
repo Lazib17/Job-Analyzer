@@ -87,7 +87,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
                     selected
-                      ? 'bg-white text-navy-950'
+                      ? 'bg-white text-ink'
                       : 'border border-white/10 bg-white/[0.04] text-white/60 hover:text-white'
                   }`}
                 >
@@ -101,7 +101,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
               onClick={() => setCustom(true)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
                 custom
-                  ? 'bg-white text-navy-950'
+                  ? 'bg-white text-ink'
                   : 'border border-white/10 bg-white/[0.04] text-white/60 hover:text-white'
               }`}
             >
@@ -161,7 +161,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
                   onClick={() => toggleDay(day.id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${
                     selected
-                      ? 'bg-white text-navy-950'
+                      ? 'bg-white text-ink'
                       : 'border border-white/10 text-white/55 hover:text-white'
                   }`}
                 >
@@ -177,7 +177,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
         <button
           type="submit"
           disabled={generating}
-          className="mt-6 w-full rounded-xl bg-gradient-to-r from-navy-500 to-white py-3 text-sm font-semibold text-slate-950 disabled:opacity-60"
+          className="mt-6 w-full rounded-xl bg-gradient-to-r from-navy-600 to-white py-3 text-sm font-semibold text-ink disabled:opacity-60"
         >
           {generating ? 'Building your plan…' : 'Generate plan'}
         </button>

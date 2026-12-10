@@ -2,7 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import { BarChart3, Briefcase, FileText, Search, Star } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import {
   analyzeAllJobs,
   exportReport,
@@ -194,7 +194,7 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-6xl space-y-12">
+      <div className="mx-auto max-w-6xl space-y-14">
         <PageHeader
           eyebrow="Overview"
           title="Dashboard"
@@ -204,7 +204,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={handleExport}
-                className="inline-flex rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-white/80 hover:bg-white/[0.06]"
+                className="inline-flex h-11 items-center rounded-xl border border-white/[0.10] bg-navy-900/70 px-5 text-sm text-white/85 hover:border-white/[0.18] hover:bg-navy-800 hover:text-white"
               >
                 Export Report
               </button>
@@ -212,7 +212,7 @@ export default function Dashboard() {
                 type="button"
                 onClick={handleAnalyzeAll}
                 disabled={analyzing}
-                className="inline-flex rounded-xl bg-accent-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-accent-glow disabled:opacity-70"
+                className="inline-flex h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-ink hover:bg-white/90 disabled:opacity-70"
               >
                 {analyzing
                   ? 'Scoring…'
@@ -224,7 +224,7 @@ export default function Dashboard() {
           }
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard icon={Briefcase} label="Total matches" value={jobs.length} />
           <StatCard icon={BarChart3} label="Top score" value={topScore} suffix="%" />
           <StatCard icon={Star} label="Avg. score" value={avgScore} suffix="%" />
@@ -251,37 +251,55 @@ export default function Dashboard() {
 
         <FadeInSection>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-6 shadow-soft">
+            <div className="rounded-3xl border border-white/[0.07] bg-navy-900/70 p-6 shadow-soft">
               <SectionTitle>Compatibility Scores</SectionTitle>
               {chartData.length > 0 ? (
                 <ResponsiveContainer width="100%" height={240}>
                   <BarChart data={chartData}>
-                    <XAxis dataKey="name" tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis domain={[0, 100]} tick={{ fill: 'rgba(255,255,255,0.35)', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <defs>
+                      <linearGradient id="dashBar" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#FFFFFF" />
+                        <stop offset="100%" stopColor="#1E3566" />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" />
+                    <XAxis
+                      dataKey="name"
+                      tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11, fontFamily: 'Geist Mono Variable' }}
+                      axisLine={false}
+                      tickLine={false}
+                      tickFormatter={(value) => (String(value).length > 14 ? `${String(value).slice(0, 14)}…` : value)}
+                    />
+                    <YAxis
+                      domain={[0, 100]}
+                      tick={{ fill: 'rgba(255,255,255,0.45)', fontSize: 11, fontFamily: 'Geist Mono Variable' }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip
                       contentStyle={{
-                        background: 'rgba(10,10,18,0.95)',
-                        border: '1px solid rgba(255,255,255,0.08)',
-                        borderRadius: '12px',
-                        fontSize: '12px',
+                        background: '#0A1428',
+                        border: '1px solid rgba(255,255,255,0.1)',
+                        borderRadius: 12,
+                        color: '#fff',
                       }}
-                      labelStyle={{ color: 'rgba(255,255,255,0.7)' }}
+                      cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                     />
-                    <Bar dataKey="score" fill="#8FA6E0" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="score" fill="url(#dashBar)" radius={[8, 8, 0, 0]} maxBarSize={56} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
                 <p className="text-sm text-white/40">No analyzed jobs yet. Search and analyze jobs to see scores.</p>
               )}
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-6 shadow-soft">
+            <div className="rounded-3xl border border-white/[0.07] bg-navy-900/70 p-6 shadow-soft">
               <SectionTitle>Top Missing Skills</SectionTitle>
               {skillsGap.length > 0 ? (
-                <div className="space-y-3">
+                <div>
                   {skillsGap.map((item) => (
-                    <div key={item.skill} className="flex items-center justify-between py-1">
-                      <span className="text-sm text-white/70">{item.skill}</span>
-                      <span className="vetra-tag">{item.count} jobs</span>
+                    <div key={item.skill} className="flex items-center justify-between border-b border-white/[0.06] py-3 last:border-0">
+                      <span className="text-sm text-white/85">{item.skill}</span>
+                      <span className="num rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/60">{item.count} jobs</span>
                     </div>
                   ))}
                 </div>
@@ -330,7 +348,7 @@ export default function Dashboard() {
                   onClick={() => setFilter(chip.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-accent-gradient text-white shadow-accent-glow'
+                      ? 'bg-white text-ink shadow-accent-glow'
                       : 'border border-white/10 bg-white/[0.04] text-white/50 hover:text-white/80'
                   }`}
                 >
@@ -350,7 +368,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="flex flex-col items-center rounded-2xl border border-white/[0.08] bg-white/[0.03] px-6 py-16 text-center">
-              <Search className="mb-4 h-8 w-8 text-navy-200" strokeWidth={1.5} />
+              <Search className="mb-4 h-8 w-8 text-white/80" strokeWidth={1.5} />
               <p className="font-display text-lg font-semibold text-white">No matches yet</p>
               <p className="mt-1 max-w-sm text-sm text-white/45">
                 {jobs.length === 0
@@ -360,7 +378,7 @@ export default function Dashboard() {
               {jobs.length === 0 && (
                 <Link
                   to="/search"
-                  className="mt-5 inline-flex rounded-xl bg-accent-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-accent-glow"
+                  className="mt-5 inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-accent-glow"
                 >
                   Search Jobs
                 </Link>

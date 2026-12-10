@@ -33,7 +33,7 @@ export default function JobBrief({ job, language }) {
       <Block title={brief.labels.summary}>
         {brief.summary ? (
           <p className="flex gap-2 text-sm leading-relaxed text-white/75">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-navy-200" strokeWidth={1.75} />
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-white/80" strokeWidth={1.75} />
             <span>{brief.summary}</span>
           </p>
         ) : (
@@ -44,7 +44,7 @@ export default function JobBrief({ job, language }) {
       <div className="grid gap-4 sm:grid-cols-2">
         <Block title={brief.labels.japanese}>
           <p className="flex items-center gap-2 text-sm text-white/75">
-            <Languages className="h-4 w-4 text-sky-300" strokeWidth={1.75} />
+            <Languages className="h-4 w-4 text-white/70" strokeWidth={1.75} />
             {brief.japanese || brief.labels.notStated}
           </p>
         </Block>
@@ -92,7 +92,7 @@ export default function JobBrief({ job, language }) {
           <ul className="space-y-2">
             {brief.other.map((item) => (
               <li key={item} className="flex gap-2 text-sm leading-relaxed text-white/70">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-300" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/40" />
                 <span>{item}</span>
               </li>
             ))}

@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
+import ShaderBackground from '@/components/three/ShaderBackground';
 import { cn } from '@/lib/utils';
 
 const focusGlow = 'shadow-[0_0_0_3px_rgba(255,255,255,0.16)]';
@@ -50,7 +51,7 @@ function Field({
         <Icon
           className={cn(
             'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2',
-            error ? 'text-white/80' : focused || success ? 'text-navy-200' : 'text-white/30'
+            error ? 'text-white/80' : focused || success ? 'text-white/80' : 'text-white/30'
           )}
           strokeWidth={1.75}
         />
@@ -66,12 +67,12 @@ function Field({
             setFocused(false);
             onBlur?.();
           }}
-          className="w-full bg-transparent py-3 pl-10 pr-11 text-sm text-white outline-none placeholder:text-white/25"
+          className="h-12 w-full bg-transparent pl-10 pr-11 text-sm text-white outline-none placeholder:text-white/30"
           placeholder={label}
         />
         <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
           {success && (
-            <Check className="h-4 w-4 text-navy-200" strokeWidth={2} />
+            <Check className="h-4 w-4 text-white/80" strokeWidth={2} />
           )}
           {showToggle && (
             <button
@@ -157,25 +158,8 @@ export function AuthExperience({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-transparent font-sans text-white">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-transparent" />
-        <motion.div
-          className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-navy-700/20 blur-[110px]"
-          animate={{ y: [0, -22, 0], opacity: [0.45, 0.75, 0.45] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute right-[-4rem] top-24 h-96 w-96 rounded-full bg-navy-800/30 blur-[120px]"
-          animate={{ y: [0, 18, 0], opacity: [0.35, 0.6, 0.35] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-        />
-        <motion.div
-          className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-blue-600/20 blur-[100px]"
-          animate={{ x: [0, 24, 0], opacity: [0.3, 0.55, 0.3] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 1.4 }}
-        />
-      </div>
+    <div className="relative flex min-h-screen flex-col overflow-hidden font-sans text-white">
+      <ShaderBackground presetKey="orb" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-[440px] items-center px-4 pt-8">
         <Link to="/" className="font-display text-sm font-semibold tracking-tight text-white">
@@ -183,20 +167,20 @@ export function AuthExperience({
         </Link>
       </header>
 
-      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-10 sm:py-14">
+      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-10 sm:py-14 lg:justify-start lg:pl-[8vw]">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-[440px]"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-white/[0.05] p-7 shadow-lift backdrop-blur-xl sm:p-9">
+          <div className="relative max-w-[440px] overflow-hidden rounded-3xl border border-white/[0.08] bg-navy-950/60 p-8 shadow-glass backdrop-blur-xl sm:p-10">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
-            <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">
+            <h1 className="text-4xl font-semibold tracking-[-0.035em] text-white">
               {isLogin ? 'Welcome back' : 'Create your account'}
             </h1>
-            <p className="mt-1.5 text-sm text-white/45">
+            <p className="mt-1.5 text-sm text-white/55">
               {isLogin
                 ? 'Sign in to see ranked Japan tech matches.'
                 : 'Start matching your resume to jobs across four boards.'}
@@ -204,7 +188,7 @@ export function AuthExperience({
 
             <div className="relative mt-6 mb-7 grid grid-cols-2 rounded-xl border border-white/[0.08] bg-black/25 p-1">
               <motion.div
-                className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-accent-gradient shadow-accent-glow"
+                className="absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white"
                 animate={{ x: isLogin ? 0 : '100%' }}
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}
               />
@@ -217,7 +201,7 @@ export function AuthExperience({
                     onClick={() => switchMode(tab)}
                     className={cn(
                       'relative z-10 rounded-lg py-2 text-sm font-semibold transition-colors duration-soft',
-                      active ? 'text-white' : 'text-white/45 hover:text-white/75'
+                      active ? 'text-ink' : 'text-white/70 hover:text-white'
                     )}
                   >
                     {tab === 'login' ? 'Sign In' : 'Sign Up'}
@@ -233,9 +217,10 @@ export function AuthExperience({
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="mb-5 rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-sm text-white/80"
+                  className="mb-5 flex items-start gap-2 rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-sm text-white/80"
                 >
-                  {serverError}
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-white/80" />
+                  <span>{serverError}</span>
                 </motion.div>
               ) : null}
             </AnimatePresence>
@@ -342,11 +327,11 @@ export function AuthExperience({
                   disabled={loading}
                   whileHover={loading ? {} : { scale: 1.02 }}
                   whileTap={loading ? {} : { scale: 0.98 }}
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-gradient py-3.5 text-[15px] font-semibold text-white shadow-accent-glow disabled:opacity-70"
+                  className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white text-[15px] font-semibold text-ink hover:bg-white/90 disabled:opacity-70"
                 >
                   {loading ? (
                     <>
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-navy-950/30 border-t-navy-950" />
                       {isLogin ? 'Signing in…' : 'Creating account…'}
                     </>
                   ) : (

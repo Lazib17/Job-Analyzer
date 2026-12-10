@@ -1,13 +1,17 @@
 import { motion } from 'framer-motion';
+import { useLocation } from 'react-router-dom';
+import ShaderBackground from '@/components/three/ShaderBackground';
+import { presetKeyForPath } from '@/components/three/presets';
 
-export function AtmosphericBackground() {
-  return null;
+export function AtmosphericBackground({ presetKey = 'midnight' }) {
+  return <ShaderBackground presetKey={presetKey} />;
 }
 
 export function AppShell({ children }) {
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen relative">
-      <AtmosphericBackground />
+      <AtmosphericBackground presetKey={presetKeyForPath(pathname, true)} />
       <motion.main
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -34,8 +38,9 @@ export function PageHeader({ eyebrow, title, subtitle, actions }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.4 }}
-            className="text-[11px] uppercase tracking-[0.2em] text-white/35 font-medium mb-3"
+            className="mb-3 text-[11px] font-medium uppercase tracking-[0.18em] text-white/50"
           >
+            <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-white/60 align-middle" />
             {eyebrow}
           </motion.p>
         )}
@@ -43,7 +48,7 @@ export function PageHeader({ eyebrow, title, subtitle, actions }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="heading-display text-display-sm sm:text-display-md lg:text-[2.75rem] font-semibold leading-[1.15]"
+          className="text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl"
         >
           {title}
         </motion.h1>
@@ -52,7 +57,7 @@ export function PageHeader({ eyebrow, title, subtitle, actions }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.25, duration: 0.45 }}
-            className="mt-3 text-base text-white/45 leading-relaxed max-w-xl"
+            className="mt-3 max-w-xl text-base leading-relaxed text-white/55"
           >
             {subtitle}
           </motion.p>
@@ -75,7 +80,10 @@ export function PageHeader({ eyebrow, title, subtitle, actions }) {
 export function SectionTitle({ children, action }) {
   return (
     <div className="flex items-center justify-between mb-5">
-      <h2 className="text-sm uppercase tracking-[0.15em] text-white/40 font-medium">{children}</h2>
+      <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/50">
+        <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-white/60 align-middle" />
+        {children}
+      </h2>
       {action}
     </div>
   );

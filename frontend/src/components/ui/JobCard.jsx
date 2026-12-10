@@ -5,11 +5,11 @@ import { platformColor } from '@/lib/design-tokens';
 
 function platformBadge(platform = '') {
   const key = String(platform).toLowerCase();
-  if (key.includes('mynavi')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('forum')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('career')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('wantedly')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('gaijin')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('mynavi')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('forum')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('career')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('wantedly')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('gaijin')) return 'bg-navy-700/70 text-white/80 border-white/10';
   return 'bg-white/10 text-white/50 border-white/15';
 }
 
@@ -38,9 +38,9 @@ function ScoreRing({ score, id }) {
         />
         <defs>
           <linearGradient id={`dashScore-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3557B5" />
-            <stop offset="50%" stopColor="#8FA6E0" />
-            <stop offset="100%" stopColor="#D9E1F5" />
+            <stop offset="0%" stopColor="#1E3566" />
+            <stop offset="50%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
         </defs>
       </svg>
@@ -107,7 +107,7 @@ export default function JobCard({ job, onFavorite, onAnalyze, analyzing }) {
             type="button"
             onClick={() => onAnalyze(job.id)}
             disabled={analyzing}
-            className="inline-flex rounded-lg bg-accent-gradient px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+            className="inline-flex rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-ink disabled:opacity-60"
           >
             {analyzing ? 'Analyzing…' : 'Analyze'}
           </button>

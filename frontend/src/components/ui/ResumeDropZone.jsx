@@ -22,7 +22,7 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
         className="rounded-2xl border border-white/15 bg-navy-800/40 p-5"
       >
         <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-gradient text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy-700 text-white">
             <Check className="h-5 w-5" strokeWidth={2} />
           </div>
           <div className="min-w-0">
@@ -40,7 +40,7 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
               <button
                 type="button"
                 onClick={onView}
-                className="rounded-xl bg-accent-gradient px-3.5 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-ink"
               >
                 View full CV
               </button>
@@ -88,9 +88,9 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
         )}
       >
         {uploading ? (
-          <LoaderCircle className="h-5 w-5 animate-spin text-navy-200" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-white/80" />
         ) : (
-          <FileUp className="h-5 w-5 text-navy-200" strokeWidth={1.75} />
+          <FileUp className="h-5 w-5 text-white/80" strokeWidth={1.75} />
         )}
       </motion.div>
       <p className="font-display text-sm font-semibold text-white">
@@ -100,7 +100,7 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
       {uploading && (
         <div className="mt-4 h-1.5 w-48 overflow-hidden rounded-full bg-white/10">
           <motion.div
-            className="h-full bg-accent-gradient"
+            className="h-full bg-gradient-to-r from-navy-600 to-white"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.2 }}

@@ -24,13 +24,19 @@ export default function StatCard({ icon: Icon, label, value, suffix = '', isText
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ scale: 1.02, y: -2 }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 shadow-soft"
+      onPointerMove={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+        event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+      }}
+      className="spotlight relative overflow-hidden rounded-2xl border border-white/[0.07] bg-navy-900/70 p-5 shadow-soft"
     >
-      <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-gradient text-white shadow-accent-glow">
-        {Icon ? <Icon className="h-4.5 w-4.5 h-4 w-4" strokeWidth={1.75} /> : null}
+      <span className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy-700 text-white ring-1 ring-inset ring-white/10">
+        {Icon ? <Icon className="h-4 w-4" strokeWidth={1.75} /> : null}
       </div>
-      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/40">{label}</p>
-      <p className={cn('mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl')}>
+      <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">{label}</p>
+      <p className={cn('num mt-1 text-3xl font-semibold tracking-tight text-white sm:text-4xl')}>
         {isText ? value : `${display.toLocaleString()}${suffix}`}
       </p>
     </motion.div>

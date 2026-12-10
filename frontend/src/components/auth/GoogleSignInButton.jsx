@@ -18,7 +18,7 @@ function GoogleSignInButtonInner({ onSuccess, onError, loading }) {
       type="button"
       disabled={loading}
       onClick={() => login()}
-      className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] py-3 text-sm font-semibold text-white/90 transition-colors hover:bg-white/[0.08] disabled:opacity-70"
+      className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-white/[0.10] bg-navy-900/70 text-sm font-semibold text-white/90 transition-colors hover:bg-navy-800 disabled:opacity-70"
     >
       {loading ? (
         <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />

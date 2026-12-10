@@ -39,7 +39,7 @@ function PlanProgress({ plan }) {
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
+          className="h-full rounded-full bg-gradient-to-r from-navy-600 to-white"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -63,7 +63,7 @@ function SavedPlanRow({ plan, onOpen }) {
       </span>
       <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/10">
         <span
-          className="block h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
+          className="block h-full rounded-full bg-gradient-to-r from-navy-600 to-white"
           style={{ width: `${percent}%` }}
         />
       </span>
@@ -275,7 +275,7 @@ export default function ImproveSkills({ hasResume = false }) {
                 onClick={() => chooseLevel(item)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   selected
-                    ? 'bg-white text-navy-950'
+                    ? 'bg-white text-ink'
                     : 'border border-white/10 bg-white/[0.04] text-white/55 hover:text-white/80'
                 }`}
               >
@@ -345,7 +345,7 @@ export default function ImproveSkills({ hasResume = false }) {
                     </p>
                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                       <motion.div
-                        className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
+                        className="h-full rounded-full bg-gradient-to-r from-navy-600 to-white"
                         initial={reduce ? false : { width: 0 }}
                         animate={{ width: `${item.demand_percent}%` }}
                         transition={reduce ? { duration: 0 } : { duration: 0.6 }}
@@ -355,7 +355,7 @@ export default function ImproveSkills({ hasResume = false }) {
                     <button
                       type="button"
                       onClick={() => (saved ? openPlan(saved.id) : openBuilder(item.skill))}
-                      className="mt-4 rounded-xl bg-gradient-to-r from-navy-500 to-white px-3.5 py-2 text-xs font-semibold text-slate-950"
+                      className="mt-4 rounded-xl bg-gradient-to-r from-navy-600 to-white px-3.5 py-2 text-xs font-semibold text-ink"
                     >
                       {saved ? 'View my plan' : 'Build my plan'}
                     </button>

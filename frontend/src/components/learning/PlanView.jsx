@@ -34,7 +34,7 @@ function ProgressRing({ done, total }) {
         />
         <defs>
           <linearGradient id="plan-progress" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#3557B5" />
+            <stop offset="0%" stopColor="#1E3566" />
             <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
         </defs>
@@ -55,9 +55,9 @@ function VideoCard({ resource }) {
         href={resource.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-3 block rounded-xl border border-dashed border-white/20 bg-white/[0.04] p-3 text-sm text-navy-100 hover:border-white/40"
+        className="mt-3 block rounded-xl border border-dashed border-white/20 bg-white/[0.04] p-3 text-sm text-white/80 hover:border-white/40"
       >
-        <span className="mb-1 inline-block rounded-full border border-white/20 px-2 py-0.5 text-[10px] uppercase tracking-wide text-navy-200">
+        <span className="mb-1 inline-block rounded-full border border-white/20 px-2 py-0.5 text-[10px] uppercase tracking-wide text-white/80">
           Search link
         </span>
         <span className="mt-2 block">{resource.title || 'Search YouTube for this lesson'}</span>
@@ -88,7 +88,7 @@ function VideoCard({ resource }) {
       {resource.thumbnail ? (
         <img src={resource.thumbnail} alt="" className="h-16 w-28 shrink-0 rounded-lg object-cover" />
       ) : (
-        <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-navy-500/30 to-white/20 text-xs text-white">
+        <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-navy-600/30 to-white/20 text-xs text-white">
           Play
         </span>
       )}
@@ -150,7 +150,7 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
             </p>
             <div className="mt-3 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
+                className="h-full rounded-full bg-gradient-to-r from-navy-600 to-white"
                 style={{ width: `${progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%` }}
               />
             </div>
@@ -199,7 +199,7 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
               </div>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
+                  className="h-full rounded-full bg-gradient-to-r from-navy-600 to-white"
                   initial={reduce ? false : { width: 0 }}
                   animate={{ width: `${weekProgress}%` }}
                   transition={reduce ? { duration: 0 } : { duration: 0.45 }}

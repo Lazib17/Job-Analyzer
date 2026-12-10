@@ -23,7 +23,7 @@ export default function LanguageToggle({ language, onChange, busy = false, compa
               compact ? 'px-2.5 py-1 text-xs' : 'px-3.5 py-1.5 text-sm'
             } ${
               selected
-                ? 'bg-white text-navy-950'
+                ? 'bg-white text-ink'
                 : 'border border-white/20 bg-white/[0.04] text-white/80 hover:text-white'
             }`}
           >

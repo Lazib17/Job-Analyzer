@@ -69,7 +69,7 @@ export default function CvPreview({ resume, onClose }) {
             type="button"
             onClick={handleOpenOriginal}
             disabled={opening}
-            className="rounded-xl bg-accent-gradient px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+            className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-60"
           >
             {opening ? 'Opening…' : 'Open original file'}
           </button>

@@ -15,11 +15,11 @@ import SkeletonCard from '../components/ui/SkeletonCard';
 
 function platformBadge(platform = '') {
   const key = String(platform).toLowerCase();
-  if (key.includes('mynavi')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('forum')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('career')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('wantedly')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
-  if (key.includes('gaijin')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('mynavi')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('forum')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('career')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('wantedly')) return 'bg-navy-700/70 text-white/80 border-white/10';
+  if (key.includes('gaijin')) return 'bg-navy-700/70 text-white/80 border-white/10';
   return 'bg-white/10 text-white/50 border-white/15';
 }
 
@@ -125,8 +125,8 @@ function SkillsGapChart({ matched = 0, missing = 0, copy }) {
           </Bar>
           <defs>
             <linearGradient id="matchedGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#3557B5" />
-              <stop offset="50%" stopColor="#8FA6E0" />
+              <stop offset="0%" stopColor="#1E3566" />
+              <stop offset="50%" stopColor="#FFFFFF" />
               <stop offset="100%" stopColor="#FFFFFF" />
             </linearGradient>
           </defs>
@@ -161,9 +161,9 @@ function ScoreRing({ score }) {
         />
         <defs>
           <linearGradient id="detailScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#3557B5" />
-            <stop offset="50%" stopColor="#8FA6E0" />
-            <stop offset="100%" stopColor="#D9E1F5" />
+            <stop offset="0%" stopColor="#1E3566" />
+            <stop offset="50%" stopColor="#FFFFFF" />
+            <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
         </defs>
       </svg>
@@ -319,7 +319,7 @@ export default function JobDetails() {
                 type="button"
                 onClick={handleAnalyze}
                 disabled={analyzing}
-                className="inline-flex rounded-xl bg-accent-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-accent-glow disabled:opacity-70"
+                className="inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-ink shadow-accent-glow disabled:opacity-70"
               >
                 {analyzing ? copy.analyzing : job.compatibility_score ? copy.reanalyze : copy.analyze}
               </button>
@@ -344,13 +344,13 @@ export default function JobDetails() {
                 )}
               </div>
               <p className="mt-2 font-display text-lg font-semibold text-white">{view.company}</p>
-              {view.salary && <p className="mt-1 text-sm text-navy-200">{view.salary}</p>}
+              {view.salary && <p className="mt-1 text-sm text-white/80">{view.salary}</p>}
               {job.job_url && (
                 <a
                   href={job.job_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-navy-200 hover:text-white"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white"
                 >
                   {copy.original} <ExternalLink className="h-3.5 w-3.5" />
                 </a>

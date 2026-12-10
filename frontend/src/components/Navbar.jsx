@@ -20,9 +20,10 @@ const PUBLIC_LINKS = [
 function PublicNavbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <nav className="border-b border-white/[0.08] bg-navy-950/55 backdrop-blur-xl">
+      <nav className="border-b border-white/[0.08] bg-ink/60 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] w-full max-w-[1280px] items-center px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="relative z-10 shrink-0 font-display text-base font-semibold tracking-tight text-white">
+          <Link to="/" className="relative z-10 flex shrink-0 items-center font-semibold tracking-[-0.02em] text-white">
+            <span className="mr-2 inline-block h-4 w-4 rounded-[5px] bg-gradient-to-br from-white to-navy-600 ring-1 ring-white/20" />
             Job Analyzer
           </Link>
           <div className="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex">
@@ -50,7 +51,7 @@ function PublicNavbar() {
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
                 to="/register"
-                className="inline-flex items-center rounded-xl bg-accent-gradient px-3.5 py-2 text-sm font-semibold text-white shadow-accent-glow sm:px-4"
+                className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 text-sm font-semibold text-ink hover:bg-white/90 sm:px-4"
               >
                 Get Started
               </Link>
@@ -100,9 +101,10 @@ export default function Navbar({ user, onLogout }) {
       <motion.nav
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-white/[0.08] bg-navy-950/55 px-3 shadow-glass backdrop-blur-xl sm:px-5"
+        className="relative mx-auto flex h-16 max-w-[1200px] items-center justify-between rounded-2xl border border-white/[0.08] bg-navy-950/60 px-3 shadow-glass backdrop-blur-xl backdrop-saturate-150 sm:px-5"
       >
-        <Link to="/" className="shrink-0 font-display text-sm font-semibold tracking-tight text-white sm:text-base">
+        <Link to="/" className="flex shrink-0 items-center text-sm font-semibold tracking-[-0.02em] text-white sm:text-base">
+          <span className="mr-2 inline-block h-4 w-4 rounded-[5px] bg-gradient-to-br from-white to-navy-600 ring-1 ring-white/20" />
           Job Analyzer
         </Link>
 
@@ -113,14 +115,14 @@ export default function Navbar({ user, onLogout }) {
               <Link
                 key={to}
                 to={to}
-                className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors ${
-                  active ? 'text-white' : 'text-white/45 hover:text-white/80'
+                className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-[13px] font-medium transition-colors ${
+                  active ? 'text-white' : 'text-white/55 hover:text-white'
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 rounded-full bg-white/[0.08]"
+                    className="absolute inset-0 rounded-full bg-white/[0.08] ring-1 ring-inset ring-white/10"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
@@ -138,7 +140,7 @@ export default function Navbar({ user, onLogout }) {
             onClick={() => setMenuOpen((v) => !v)}
             className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1 pr-2 hover:bg-white/[0.08]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-gradient text-xs font-semibold text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-600 text-xs font-semibold text-white ring-1 ring-white/20">
               {initials(user.name)}
             </span>
             <span className="hidden max-w-[100px] truncate text-xs text-white/70 sm:block">{user.name}</span>
@@ -152,26 +154,26 @@ export default function Navbar({ user, onLogout }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.16 }}
-                className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-white/[0.08] bg-navy-900/95 py-1 shadow-lift backdrop-blur-xl"
+                className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-white/[0.08] bg-navy-950/95 py-1 shadow-lift backdrop-blur-xl"
               >
                 <Link
                   to="/upload"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.06] hover:text-white"
                 >
                   <User className="h-4 w-4" /> {japanese ? 'プロフィール' : 'Profile'}
                 </Link>
                 <Link
                   to="/upload"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
+                  className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.06] hover:text-white"
                 >
                   <Settings className="h-4 w-4" /> {japanese ? '設定' : 'Settings'}
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
+                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-white/70 hover:bg-white/[0.06] hover:text-white"
                 >
                   <LogOut className="h-4 w-4" /> {japanese ? 'ログアウト' : 'Logout'}
                 </button>
