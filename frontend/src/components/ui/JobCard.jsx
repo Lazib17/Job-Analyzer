@@ -5,11 +5,11 @@ import { platformColor } from '@/lib/design-tokens';
 
 function platformBadge(platform = '') {
   const key = String(platform).toLowerCase();
-  if (key.includes('mynavi')) return 'bg-platform-mynavi/15 text-blue-300 border-platform-mynavi/30';
-  if (key.includes('forum')) return 'bg-platform-careerforum/15 text-indigo-300 border-platform-careerforum/30';
-  if (key.includes('career')) return 'bg-platform-careercross/15 text-amber-300 border-platform-careercross/30';
-  if (key.includes('wantedly')) return 'bg-platform-wantedly/15 text-rose-300 border-platform-wantedly/30';
-  if (key.includes('gaijin')) return 'bg-platform-gaijinpot/15 text-emerald-300 border-platform-gaijinpot/30';
+  if (key.includes('mynavi')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('forum')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('career')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('wantedly')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('gaijin')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
   return 'bg-white/10 text-white/50 border-white/15';
 }
 
@@ -38,9 +38,9 @@ function ScoreRing({ score, id }) {
         />
         <defs>
           <linearGradient id={`dashScore-${id}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#818cf8" />
-            <stop offset="50%" stopColor="#60a5fa" />
-            <stop offset="100%" stopColor="#c084fc" />
+            <stop offset="0%" stopColor="#3557B5" />
+            <stop offset="50%" stopColor="#8FA6E0" />
+            <stop offset="100%" stopColor="#D9E1F5" />
           </linearGradient>
         </defs>
       </svg>
@@ -73,7 +73,7 @@ export default function JobCard({ job, onFavorite, onAnalyze, analyzing }) {
                 {platform}
               </span>
             ) : null}
-            {job.is_favorite && <Star className="h-3.5 w-3.5 fill-amber-400/80 text-amber-400/80" />}
+            {job.is_favorite && <Star className="h-3.5 w-3.5 fill-white text-white" />}
           </div>
           <h3 className="truncate font-display text-[15px] font-semibold text-white">{job.job_title}</h3>
           <p className="mt-0.5 truncate text-sm text-white/50">{job.company}</p>

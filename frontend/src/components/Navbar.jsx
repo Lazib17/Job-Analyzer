@@ -2,12 +2,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Briefcase, ChevronDown, FileText, LayoutDashboard, LogOut, Search, Settings, User } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
+import LanguageToggle from './LanguageToggle';
+import { usePageLanguage } from '../context/PageLanguage';
 
 const APP_NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { to: '/upload', label: 'Upload CV', icon: FileText },
-  { to: '/search', label: 'Search', icon: Search },
-  { to: '/results', label: 'Results', icon: Briefcase },
+  { to: '/', label: 'Dashboard', ja: 'ダッシュボード', icon: LayoutDashboard },
+  { to: '/upload', label: 'Upload CV', ja: '履歴書', icon: FileText },
+  { to: '/search', label: 'Search', ja: '検索', icon: Search },
+  { to: '/results', label: 'Results', ja: '結果', icon: Briefcase },
 ];
 
 const PUBLIC_LINKS = [
@@ -18,7 +20,7 @@ const PUBLIC_LINKS = [
 function PublicNavbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <nav className="border-b border-white/[0.08] bg-[#07070e]/75 backdrop-blur-xl">
+      <nav className="border-b border-white/[0.08] bg-navy-950/55 backdrop-blur-xl">
         <div className="relative mx-auto flex h-[72px] w-full max-w-[1280px] items-center px-4 sm:px-6 lg:px-8">
           <Link to="/" className="relative z-10 shrink-0 font-display text-base font-semibold tracking-tight text-white">
             Job Analyzer
@@ -72,6 +74,8 @@ function initials(name = '') {
 export default function Navbar({ user, onLogout }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { language, setLanguage, busy } = usePageLanguage();
+  const japanese = language === 'ja';
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -96,14 +100,14 @@ export default function Navbar({ user, onLogout }) {
       <motion.nav
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-white/[0.08] bg-[#07070e]/75 px-3 shadow-glass backdrop-blur-xl sm:px-5"
+        className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-2xl border border-white/[0.08] bg-navy-950/55 px-3 shadow-glass backdrop-blur-xl sm:px-5"
       >
         <Link to="/" className="shrink-0 font-display text-sm font-semibold tracking-tight text-white sm:text-base">
           Job Analyzer
         </Link>
 
         <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
-          {APP_NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+          {APP_NAV_ITEMS.map(({ to, label, ja, icon: Icon }) => {
             const active = location.pathname === to;
             return (
               <Link
@@ -121,13 +125,14 @@ export default function Navbar({ user, onLogout }) {
                   />
                 )}
                 <Icon className="relative z-10 h-3.5 w-3.5" strokeWidth={1.75} />
-                <span className="relative z-10">{label}</span>
+                <span className="relative z-10">{japanese ? ja : label}</span>
               </Link>
             );
           })}
         </div>
 
-        <div className="relative ml-auto" ref={menuRef}>
+        <div className="ml-auto flex items-center gap-2">
+          <div className="relative" ref={menuRef}>
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
@@ -147,32 +152,34 @@ export default function Navbar({ user, onLogout }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.98 }}
                 transition={{ duration: 0.16 }}
-                className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-white/[0.08] bg-[#101018]/95 py-1 shadow-lift backdrop-blur-xl"
+                className="absolute right-0 mt-2 w-48 overflow-hidden rounded-xl border border-white/[0.08] bg-navy-900/95 py-1 shadow-lift backdrop-blur-xl"
               >
                 <Link
                   to="/upload"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
                 >
-                  <User className="h-4 w-4" /> Profile
+                  <User className="h-4 w-4" /> {japanese ? 'プロフィール' : 'Profile'}
                 </Link>
                 <Link
                   to="/upload"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
                 >
-                  <Settings className="h-4 w-4" /> Settings
+                  <Settings className="h-4 w-4" /> {japanese ? '設定' : 'Settings'}
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
                   className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-white/70 hover:bg-white/[0.05] hover:text-white"
                 >
-                  <LogOut className="h-4 w-4" /> Logout
+                  <LogOut className="h-4 w-4" /> {japanese ? 'ログアウト' : 'Logout'}
                 </button>
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
+          <LanguageToggle language={language} onChange={setLanguage} busy={busy} compact />
         </div>
       </motion.nav>
     </header>

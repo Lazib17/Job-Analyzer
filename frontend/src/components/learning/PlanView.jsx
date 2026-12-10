@@ -34,8 +34,8 @@ function ProgressRing({ done, total }) {
         />
         <defs>
           <linearGradient id="plan-progress" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#34d399" />
-            <stop offset="100%" stopColor="#22d3ee" />
+            <stop offset="0%" stopColor="#3557B5" />
+            <stop offset="100%" stopColor="#FFFFFF" />
           </linearGradient>
         </defs>
       </svg>
@@ -55,9 +55,9 @@ function VideoCard({ resource }) {
         href={resource.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-3 block rounded-xl border border-dashed border-cyan-300/30 bg-cyan-400/[0.04] p-3 text-sm text-cyan-100 hover:border-cyan-300/60"
+        className="mt-3 block rounded-xl border border-dashed border-white/20 bg-white/[0.04] p-3 text-sm text-navy-100 hover:border-white/40"
       >
-        <span className="mb-1 inline-block rounded-full border border-cyan-300/30 px-2 py-0.5 text-[10px] uppercase tracking-wide text-cyan-200">
+        <span className="mb-1 inline-block rounded-full border border-white/20 px-2 py-0.5 text-[10px] uppercase tracking-wide text-navy-200">
           Search link
         </span>
         <span className="mt-2 block">{resource.title || 'Search YouTube for this lesson'}</span>
@@ -83,12 +83,12 @@ function VideoCard({ resource }) {
     <button
       type="button"
       onClick={() => setOpen(true)}
-      className="mt-3 flex w-full gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-left hover:border-emerald-300/40"
+      className="mt-3 flex w-full gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-2 text-left hover:border-white/30"
     >
       {resource.thumbnail ? (
         <img src={resource.thumbnail} alt="" className="h-16 w-28 shrink-0 rounded-lg object-cover" />
       ) : (
-        <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400/30 to-cyan-400/20 text-xs text-white">
+        <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-navy-500/30 to-white/20 text-xs text-white">
           Play
         </span>
       )}
@@ -125,8 +125,8 @@ function ReadingCard({ task, resource }) {
       rel="noreferrer"
       className={`mt-3 block rounded-xl p-3 ${
         isSearch
-          ? 'border border-dashed border-cyan-300/30 bg-cyan-400/[0.04] hover:border-cyan-300/60'
-          : 'border border-white/10 bg-white/[0.03] hover:border-emerald-300/40'
+          ? 'border border-dashed border-white/20 bg-white/[0.04] hover:border-white/40'
+          : 'border border-white/10 bg-white/[0.03] hover:border-white/30'
       }`}
     >
       {body}
@@ -139,7 +139,7 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
   const progress = plan.progress || { done: 0, total: 0 };
 
   return (
-    <div className="rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4 sm:p-6">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <ProgressRing done={progress.done} total={progress.total} />
@@ -150,7 +150,7 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
             </p>
             <div className="mt-3 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-white/10">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
                 style={{ width: `${progress.total ? Math.round((progress.done / progress.total) * 100) : 0}%` }}
               />
             </div>
@@ -188,18 +188,18 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
               initial={reduce ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { delay: index * 0.06, duration: 0.35 }}
-              className="rounded-2xl border border-white/[0.08] bg-[#0c1014]/80 p-4"
+              className="rounded-2xl border border-white/[0.08] bg-navy-950/80 p-4"
             >
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-emerald-200/70">Week {week.week_number}</p>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-white/60">Week {week.week_number}</p>
                   <h4 className="mt-1 font-display text-base font-semibold text-white">{week.goal}</h4>
                 </div>
                 <p className="text-xs text-white/45">{weekDone}/{week.tasks.length}</p>
               </div>
               <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                 <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                  className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
                   initial={reduce ? false : { width: 0 }}
                   animate={{ width: `${weekProgress}%` }}
                   transition={reduce ? { duration: 0 } : { duration: 0.45 }}
@@ -214,7 +214,7 @@ export default function PlanView({ plan, onClose, onRegenerate, regenerating, on
                         checked={Boolean(task.done)}
                         disabled={pendingTaskId === task.id}
                         onChange={(event) => onToggle(task, event.target.checked)}
-                        className="mt-1 h-4 w-4 accent-emerald-400"
+                        className="mt-1 h-4 w-4 accent-white"
                       />
                       <span className={task.done ? 'text-white/40 line-through' : 'text-sm text-white/85'}>
                         {task.title}

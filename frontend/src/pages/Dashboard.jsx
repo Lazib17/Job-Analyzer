@@ -215,9 +215,9 @@ export default function Dashboard() {
                 className="inline-flex rounded-xl bg-accent-gradient px-4 py-2.5 text-sm font-semibold text-white shadow-accent-glow disabled:opacity-70"
               >
                 {analyzing
-                  ? 'Scoring 3 jobs…'
+                  ? 'Scoring…'
                   : unscoredCount
-                    ? `Score next 3 (${unscoredCount} left)`
+                    ? `Score next (${unscoredCount} left)`
                     : 'All jobs scored'}
               </button>
             </>
@@ -267,7 +267,7 @@ export default function Dashboard() {
                       }}
                       labelStyle={{ color: 'rgba(255,255,255,0.7)' }}
                     />
-                    <Bar dataKey="score" fill="#818cf8" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="score" fill="#8FA6E0" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               ) : (
@@ -302,7 +302,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] px-6 py-10 text-center">
-              <Star className="mx-auto mb-3 h-6 w-6 text-amber-300" strokeWidth={1.5} />
+              <Star className="mx-auto mb-3 h-6 w-6 text-white/70" strokeWidth={1.5} />
               <p className="font-display text-lg font-semibold text-white">No saved jobs yet</p>
               <p className="mt-1 text-sm text-white/45">Save a listing from the matches below or from a job page.</p>
             </div>
@@ -350,7 +350,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="flex flex-col items-center rounded-2xl border border-white/[0.08] bg-white/[0.03] px-6 py-16 text-center">
-              <Search className="mb-4 h-8 w-8 text-indigo-300" strokeWidth={1.5} />
+              <Search className="mb-4 h-8 w-8 text-navy-200" strokeWidth={1.5} />
               <p className="font-display text-lg font-semibold text-white">No matches yet</p>
               <p className="mt-1 max-w-sm text-sm text-white/45">
                 {jobs.length === 0

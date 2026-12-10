@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function VetraButton({
@@ -19,8 +20,8 @@ export function VetraButton({
       className={cn(
         'relative overflow-hidden inline-flex items-center justify-center gap-2 font-medium transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed',
         isPrimary
-          ? 'px-5 py-2.5 rounded-xl bg-brand-gradient text-surface-950 text-sm font-semibold shadow-glow-sm hover:brightness-110'
-          : 'px-5 py-2.5 rounded-xl bg-white/[0.04] text-white/80 text-sm border border-white/[0.08] hover:bg-white/[0.07] hover:border-white/[0.12] hover:text-white backdrop-blur-sm',
+          ? 'h-11 px-5 rounded-[12px] bg-white text-navy-950 text-sm font-semibold shadow-glow hover:bg-navy-100'
+          : 'h-10 px-4 rounded-[12px] bg-navy-800/70 text-white text-sm border border-white/[0.10] hover:bg-navy-700 hover:border-white/[0.18] hover:text-white',
         className
       )}
       {...props}
@@ -47,10 +48,19 @@ export function VetraCard({ children, className, hover = false }) {
   return (
     <div
       className={cn(
-        'rounded-3xl border border-white/[0.06] bg-white/[0.02] backdrop-blur-sm p-6 shadow-soft',
-        hover && 'transition-all duration-soft hover:border-brand-500/20 hover:bg-white/[0.035] hover:shadow-lift',
+        'rounded-[20px] border border-white/[0.08] bg-[var(--surface)] p-6 shadow-card',
+        hover && 'spotlight transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-lift',
         className
       )}
+      onPointerMove={
+        hover
+          ? (event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+              event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+            }
+          : undefined
+      }
     >
       {children}
     </div>
@@ -67,11 +77,9 @@ export function VetraInput({ label, className, ...props }) {
       )}
       <input
         className={cn(
-          'w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07]',
-          'text-white text-sm placeholder:text-white/25',
-          'transition-all duration-300',
-          'focus:outline-none focus:border-brand-500/40 focus:bg-white/[0.05]',
-          'focus:shadow-[0_0_0_3px_rgba(20,184,166,0.12)]',
+          'h-12 w-full appearance-none rounded-[12px] border border-white/[0.10] bg-navy-900/80 px-4',
+          'text-sm text-white placeholder:text-white/35',
+          'focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/40',
           className
         )}
         {...props}
@@ -88,18 +96,20 @@ export function VetraSelect({ label, children, className, ...props }) {
           {label}
         </label>
       )}
-      <select
-        className={cn(
-          'w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/[0.07]',
-          'text-white text-sm',
-          'transition-all duration-300',
-          'focus:outline-none focus:border-white/15 focus:bg-white/[0.05]',
-          className
-        )}
-        {...props}
-      >
-        {children}
-      </select>
+      <div className="relative">
+        <select
+          className={cn(
+            'h-12 w-full appearance-none rounded-[12px] border border-white/[0.10] bg-navy-900/80 px-4 pr-10',
+            'text-sm text-white',
+            'focus:border-navy-500 focus:outline-none focus:ring-2 focus:ring-navy-500/40',
+            className
+          )}
+          {...props}
+        >
+          {children}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/50" />
+      </div>
     </div>
   );
 }

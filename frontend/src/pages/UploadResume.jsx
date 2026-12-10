@@ -67,7 +67,7 @@ export default function UploadResume() {
 
         {existing && (
           <FadeInSection delay={0.1}>
-            <VetraCard className="mb-6 border-emerald-500/10 bg-emerald-500/[0.03]">
+            <VetraCard className="mb-6 border-white/10 bg-white/[0.03]">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-white/80 font-medium">Resume on file</p>
@@ -113,12 +113,12 @@ export default function UploadResume() {
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/5 text-red-400/90 text-sm p-4 mt-5">
+                <div className="rounded-xl border border-white/20 bg-white/[0.04] text-white/80 text-sm p-4 mt-5">
                   {error}
                 </div>
               )}
               {message && (
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-400/90 text-sm p-4 mt-5">
+                <div className="rounded-xl border border-white/20 bg-white/[0.04] text-white/80 text-sm p-4 mt-5">
                   {message}
                 </div>
               )}

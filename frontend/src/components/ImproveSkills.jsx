@@ -16,8 +16,8 @@ import PlanView from './learning/PlanView';
 const LEVELS = ['None', 'N5', 'N4', 'N3', 'N2', 'N1', 'Native/Fluent', 'Not sure'];
 
 const TIER_CLASS = {
-  High: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
-  Medium: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-200',
+  High: 'border-white/20 bg-white/10 text-white',
+  Medium: 'border-white/15 bg-white/[0.06] text-white/80',
   Low: 'border-white/15 bg-white/[0.04] text-white/55',
 };
 
@@ -39,7 +39,7 @@ function PlanProgress({ plan }) {
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+          className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -53,17 +53,17 @@ function SavedPlanRow({ plan, onOpen }) {
     <button
       type="button"
       onClick={onOpen}
-      className="w-full rounded-xl border border-emerald-300/20 bg-emerald-400/[0.04] px-3 py-2.5 text-left hover:bg-emerald-400/10"
+      className="w-full rounded-xl border border-white/15 bg-white/[0.04] px-3 py-2.5 text-left hover:bg-white/[0.08]"
     >
-      <span className="flex items-center justify-between gap-3 text-sm text-emerald-50">
+      <span className="flex items-center justify-between gap-3 text-sm text-white">
         <span>{plan.skill}</span>
-        <span className="text-xs text-emerald-100/70">
+        <span className="text-xs text-white/70">
           {done}/{total}
         </span>
       </span>
       <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/10">
         <span
-          className="block h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+          className="block h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
           style={{ width: `${percent}%` }}
         />
       </span>
@@ -275,7 +275,7 @@ export default function ImproveSkills({ hasResume = false }) {
                 onClick={() => chooseLevel(item)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   selected
-                    ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950'
+                    ? 'bg-white text-navy-950'
                     : 'border border-white/10 bg-white/[0.04] text-white/55 hover:text-white/80'
                 }`}
               >
@@ -285,8 +285,8 @@ export default function ImproveSkills({ hasResume = false }) {
           })}
         </div>
 
-        {error && <p className="mt-4 text-sm text-red-400/90">{error}</p>}
-        {planNotice && <p className="mt-4 text-sm text-amber-200/80">{planNotice}</p>}
+        {error && <p className="mt-4 text-sm text-white/80">{error}</p>}
+        {planNotice && <p className="mt-4 text-sm text-white/70">{planNotice}</p>}
 
         {plans.length > 0 && (
           <div className="mt-5 space-y-2">
@@ -345,7 +345,7 @@ export default function ImproveSkills({ hasResume = false }) {
                     </p>
                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
                       <motion.div
-                        className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                        className="h-full rounded-full bg-gradient-to-r from-navy-500 to-white"
                         initial={reduce ? false : { width: 0 }}
                         animate={{ width: `${item.demand_percent}%` }}
                         transition={reduce ? { duration: 0 } : { duration: 0.6 }}
@@ -355,7 +355,7 @@ export default function ImproveSkills({ hasResume = false }) {
                     <button
                       type="button"
                       onClick={() => (saved ? openPlan(saved.id) : openBuilder(item.skill))}
-                      className="mt-4 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 px-3.5 py-2 text-xs font-semibold text-slate-950"
+                      className="mt-4 rounded-xl bg-gradient-to-r from-navy-500 to-white px-3.5 py-2 text-xs font-semibold text-slate-950"
                     >
                       {saved ? 'View my plan' : 'Build my plan'}
                     </button>

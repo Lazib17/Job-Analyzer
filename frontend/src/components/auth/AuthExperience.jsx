@@ -5,8 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import { cn } from '@/lib/utils';
 
-const focusGlow = 'shadow-[0_0_0_3px_rgba(99,102,241,0.28)]';
-const successGlow = 'shadow-[0_0_0_3px_rgba(129,140,248,0.22)]';
+const focusGlow = 'shadow-[0_0_0_3px_rgba(255,255,255,0.16)]';
+const successGlow = 'shadow-[0_0_0_3px_rgba(255,255,255,0.12)]';
 
 function Field({
   id,
@@ -39,18 +39,18 @@ function Field({
         className={cn(
           'relative rounded-xl border bg-white/[0.04] transition-all duration-soft',
           error
-            ? 'border-red-400/50 shadow-[0_0_0_3px_rgba(248,113,113,0.14)]'
+            ? 'border-white/40 shadow-[0_0_0_3px_rgba(255,255,255,0.12)]'
             : success
-              ? `border-indigo-400/50 ${successGlow}`
+              ? `border-white/40 ${successGlow}`
               : focused
-                ? `border-indigo-400/60 ${focusGlow} bg-white/[0.06]`
+                ? `border-white/50 ${focusGlow} bg-white/[0.06]`
                 : 'border-white/[0.1] hover:border-white/[0.18]'
         )}
       >
         <Icon
           className={cn(
             'pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2',
-            error ? 'text-red-400/80' : focused || success ? 'text-indigo-300' : 'text-white/30'
+            error ? 'text-white/80' : focused || success ? 'text-navy-200' : 'text-white/30'
           )}
           strokeWidth={1.75}
         />
@@ -71,7 +71,7 @@ function Field({
         />
         <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
           {success && (
-            <Check className="h-4 w-4 text-indigo-300" strokeWidth={2} />
+            <Check className="h-4 w-4 text-navy-200" strokeWidth={2} />
           )}
           {showToggle && (
             <button
@@ -85,7 +85,7 @@ function Field({
           )}
         </div>
       </div>
-      {error && <p className="mt-1.5 text-xs text-red-400/90">{error}</p>}
+      {error && <p className="mt-1.5 text-xs text-white/80">{error}</p>}
     </motion.div>
   );
 }
@@ -157,16 +157,16 @@ export function AuthExperience({
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#07070e] font-sans text-white">
+    <div className="relative flex min-h-screen flex-col overflow-hidden bg-transparent font-sans text-white">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-[#07070e]" />
+        <div className="absolute inset-0 bg-transparent" />
         <motion.div
-          className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-indigo-700/30 blur-[110px]"
+          className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-navy-700/20 blur-[110px]"
           animate={{ y: [0, -22, 0], opacity: [0.45, 0.75, 0.45] }}
           transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
         />
         <motion.div
-          className="absolute right-[-4rem] top-24 h-96 w-96 rounded-full bg-violet-600/25 blur-[120px]"
+          className="absolute right-[-4rem] top-24 h-96 w-96 rounded-full bg-navy-800/30 blur-[120px]"
           animate={{ y: [0, 18, 0], opacity: [0.35, 0.6, 0.35] }}
           transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
         />
@@ -191,7 +191,7 @@ export function AuthExperience({
           className="w-full max-w-[440px]"
         >
           <div className="relative overflow-hidden rounded-3xl border border-white/[0.1] bg-white/[0.05] p-7 shadow-lift backdrop-blur-xl sm:p-9">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
             <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-[1.75rem]">
               {isLogin ? 'Welcome back' : 'Create your account'}
@@ -233,7 +233,7 @@ export function AuthExperience({
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="mb-5 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                  className="mb-5 rounded-xl border border-white/20 bg-white/[0.04] px-4 py-3 text-sm text-white/80"
                 >
                   {serverError}
                 </motion.div>

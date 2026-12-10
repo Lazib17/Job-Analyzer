@@ -60,13 +60,24 @@ export default function JobSearch() {
   const [form, setForm] = useState({
     job_titles: [],
     location: 'Any',
-    city: 'Any',
+    cities: ['Any'],
     experience_level: '',
     japanese_level: '',
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [found, setFound] = useState(null);
+
+  const toggleCity = (city) => {
+    setForm((current) => {
+      if (city === 'Any') return { ...current, cities: ['Any'] };
+      const withoutAny = current.cities.filter((item) => item !== 'Any');
+      const selected = withoutAny.includes(city)
+        ? withoutAny.filter((item) => item !== city)
+        : [...withoutAny, city];
+      return { ...current, cities: selected.length ? selected : ['Any'] };
+    });
+  };
 
   const toggleTitle = (title) => {
     setForm((current) => {
@@ -110,7 +121,7 @@ export default function JobSearch() {
         <PageHeader
           eyebrow="Discovery"
           title="Search jobs"
-          subtitle="Pick one or more positions, then set city, Japanese level, work style, and experience."
+          subtitle="Pick one or more positions and cities, then set Japanese level, work style, and experience."
         />
 
         <FadeInSection delay={0.15}>
@@ -134,7 +145,7 @@ export default function JobSearch() {
                         onClick={() => toggleTitle(title)}
                         className={
                           selected
-                            ? 'rounded-full border border-violet-300/50 bg-violet-500/20 px-3 py-1.5 text-sm text-white'
+                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-navy-950'
                             : 'rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 hover:border-white/25 hover:text-white'
                         }
                       >
@@ -146,21 +157,26 @@ export default function JobSearch() {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-[11px] uppercase tracking-[0.12em] text-white/35 font-medium">
-                  Location
-                </label>
+                <div className="flex items-center justify-between gap-3">
+                  <label className="block text-[11px] uppercase tracking-[0.12em] text-white/35 font-medium">
+                    Location
+                  </label>
+                  <span className="text-xs text-white/35">
+                    {form.cities.includes('Any') ? 'Any' : `${form.cities.length} selected`}
+                  </span>
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {CITIES.map((city) => {
-                    const selected = form.city === city;
+                    const selected = form.cities.includes(city);
                     return (
                       <button
                         key={city}
                         type="button"
                         aria-pressed={selected}
-                        onClick={() => setForm({ ...form, city })}
+                        onClick={() => toggleCity(city)}
                         className={
                           selected
-                            ? 'rounded-full border border-violet-300/50 bg-violet-500/20 px-3 py-1.5 text-sm text-white'
+                            ? 'rounded-full border border-white bg-white px-3 py-1.5 text-sm font-medium text-navy-950'
                             : 'rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70 hover:border-white/25 hover:text-white'
                         }
                       >
@@ -215,12 +231,12 @@ export default function JobSearch() {
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-500/20 bg-red-500/5 text-red-400/90 text-sm p-4">
+                <div className="rounded-xl border border-white/20 bg-white/[0.04] text-white/80 text-sm p-4">
                   {error}
                 </div>
               )}
               {found !== null && (
-                <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-emerald-400/90 text-sm p-4">
+                <div className="rounded-xl border border-white/20 bg-white/[0.04] text-white/80 text-sm p-4">
                   Found {found} jobs! Redirecting to results...
                 </div>
               )}

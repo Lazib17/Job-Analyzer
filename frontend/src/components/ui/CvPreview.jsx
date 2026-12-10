@@ -35,7 +35,7 @@ export default function CvPreview({ resume, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="cv-preview-title"
-        className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-2xl border border-white/10 bg-[#0c1014] shadow-soft"
+        className="flex max-h-[85vh] w-full max-w-3xl flex-col rounded-2xl border border-white/10 bg-navy-950 shadow-soft"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] px-6 py-4">
@@ -73,7 +73,7 @@ export default function CvPreview({ resume, onClose }) {
           >
             {opening ? 'Opening…' : 'Open original file'}
           </button>
-          {fileError && <p className="text-sm text-red-400/90">{fileError}</p>}
+          {fileError && <p className="text-sm text-white/80">{fileError}</p>}
         </div>
       </div>
     </div>

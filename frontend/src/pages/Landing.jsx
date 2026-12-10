@@ -1,8 +1,47 @@
 import { animate, motion, useInView, useMotionValue, useTransform } from 'framer-motion';
 import { ChartNoAxesColumn, FileUp, Globe2, GraduationCap, MapPin, Search, Sparkles } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
+import { useWebGLAllowed } from '@/components/three/useWebGLAllowed';
+
+const HeroScene = lazy(() => import('@/components/three/HeroScene'));
+
+function LandingHero() {
+  const allowed = useWebGLAllowed();
+  const box = useRef(null);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const node = box.current;
+    if (!node || !allowed) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [allowed]);
+
+  return (
+    <div ref={box} className="relative mx-auto aspect-[5/4] w-full max-w-[560px]" aria-hidden>
+      {allowed ? (
+        <Suspense fallback={null}>
+          <HeroScene frameloop={visible ? 'always' : 'never'} />
+        </Suspense>
+      ) : (
+        <div className="flex h-full items-center justify-center">
+          <div className="relative h-44 w-64">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="absolute h-24 w-44 rounded-[16px] border border-white/20 bg-navy-800/80"
+                style={{ top: 12 + i * 18, left: 12 + i * 22 }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 const PREVIEW_JOBS = [
   {
@@ -11,7 +50,7 @@ const PREVIEW_JOBS = [
     location: 'Tokyo',
     platform: 'Career Forum',
     score: 92,
-    platformClass: 'bg-platform-careerforum/15 text-indigo-300 border-platform-careerforum/30',
+    platformClass: 'bg-navy-700/70 text-navy-200 border-navy-500/30',
   },
   {
     title: 'New Grad iOS Engineer',
@@ -19,7 +58,7 @@ const PREVIEW_JOBS = [
     location: 'Tokyo',
     platform: 'Mynavi',
     score: 86,
-    platformClass: 'bg-platform-mynavi/15 text-blue-300 border-platform-mynavi/30',
+    platformClass: 'bg-navy-700/70 text-navy-200 border-navy-500/30',
   },
   {
     title: 'Backend Engineer (Junior)',
@@ -27,7 +66,7 @@ const PREVIEW_JOBS = [
     location: 'Remote · Japan',
     platform: 'CareerCross',
     score: 81,
-    platformClass: 'bg-platform-careercross/15 text-amber-300 border-platform-careercross/30',
+    platformClass: 'bg-navy-700/70 text-navy-200 border-navy-500/30',
   },
   {
     title: 'Data Analyst — Entry Level',
@@ -35,14 +74,14 @@ const PREVIEW_JOBS = [
     location: 'Osaka',
     platform: 'GaijinPot',
     score: 74,
-    platformClass: 'bg-platform-gaijinpot/15 text-emerald-300 border-platform-gaijinpot/30',
+    platformClass: 'bg-navy-700/70 text-navy-200 border-navy-500/30',
   },
 ];
 
 function scoreTone(score) {
-  if (score >= 85) return 'text-emerald-300';
-  if (score >= 75) return 'text-indigo-300';
-  return 'text-violet-300';
+  if (score >= 85) return 'text-white/80';
+  if (score >= 75) return 'text-navy-200';
+  return 'text-navy-200';
 }
 
 function PreviewJobCard({ job, index }) {
@@ -74,9 +113,9 @@ function PreviewJobCard({ job, index }) {
           />
           <defs>
             <linearGradient id={`scoreGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#818cf8" />
-              <stop offset="50%" stopColor="#60a5fa" />
-              <stop offset="100%" stopColor="#c084fc" />
+              <stop offset="0%" stopColor="#3557B5" />
+              <stop offset="50%" stopColor="#8FA6E0" />
+              <stop offset="100%" stopColor="#D9E1F5" />
             </linearGradient>
           </defs>
         </svg>
@@ -179,14 +218,14 @@ function FeatureCard({ feature, index, className }) {
 
 export default function Landing() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#07070e] font-sans text-white">
+    <div className="relative min-h-screen overflow-x-hidden bg-transparent font-sans text-white">
       <Navbar />
 
       <section className="relative mx-auto flex min-h-screen max-w-[1280px] flex-col items-center px-4 pb-20 pt-28 text-center sm:px-6 sm:pt-32 lg:px-8 lg:pt-36">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-indigo-700/25 blur-[100px]" />
-          <div className="absolute right-0 top-32 h-80 w-80 rounded-full bg-violet-600/20 blur-[110px]" />
-          <div className="absolute bottom-10 left-1/3 h-56 w-56 rounded-full bg-blue-600/15 blur-[90px]" />
+          <div className="absolute -left-24 top-16 h-72 w-72 rounded-full bg-navy-700/20 blur-[100px]" />
+          <div className="absolute right-0 top-32 h-80 w-80 rounded-full bg-navy-800/30 blur-[110px]" />
+          <div className="absolute bottom-10 left-1/3 h-56 w-56 rounded-full bg-navy-800/20 blur-[90px]" />
         </div>
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -194,7 +233,7 @@ export default function Landing() {
           transition={{ duration: 0.4 }}
           className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-medium text-white/70"
         >
-          <Sparkles className="h-3.5 w-3.5 text-violet-300" strokeWidth={1.75} />
+          <Sparkles className="h-3.5 w-3.5 text-navy-200" strokeWidth={1.75} />
           AI-Powered Job Matching for Japan
         </motion.div>
 
@@ -225,7 +264,7 @@ export default function Landing() {
           <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
             <Link
               to="/register"
-              className="inline-flex items-center justify-center rounded-xl bg-accent-gradient px-6 py-3 text-sm font-semibold text-white shadow-accent-glow sm:text-base"
+              className="inline-flex h-11 items-center justify-center rounded-[12px] bg-white px-6 text-sm font-semibold text-navy-950 shadow-glow sm:text-base"
             >
               Get Started Free
             </Link>
@@ -240,6 +279,10 @@ export default function Landing() {
           </motion.div>
         </motion.div>
 
+        <div className="mt-10 w-full">
+          <LandingHero />
+        </div>
+
         <div className="relative mt-14 grid w-full max-w-5xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {PREVIEW_JOBS.map((job, index) => (
             <PreviewJobCard key={job.title} job={job} index={index} />
@@ -247,20 +290,20 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="relative z-10 bg-[#f4f6fb]">
+      <section className="relative z-10 bg-navy-950">
         <div className="mx-auto grid max-w-[1280px] grid-cols-4 divide-x divide-black/[0.08]">
           {STATS.map((stat) => (
             <div key={stat.label} className="px-2 py-10 text-center sm:px-6 sm:py-14">
-              <p className="font-display text-xl font-bold tracking-tight text-[#07070e] sm:text-4xl lg:text-5xl">
+              <p className="font-display text-xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </p>
-              <p className="mt-2 text-[10px] font-medium leading-snug text-[#07070e]/50 sm:text-sm">{stat.label}</p>
+              <p className="mt-2 text-[10px] font-medium leading-snug text-white/60 sm:text-sm">{stat.label}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="features" className="relative z-10 scroll-mt-24 bg-[#101018] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <section id="features" className="relative z-10 scroll-mt-24 bg-navy-900 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-[1280px]">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -289,17 +332,17 @@ export default function Landing() {
         </div>
       </section>
 
-      <section id="how-it-works" className="relative z-10 scroll-mt-24 bg-[#f4f6fb] px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <section id="how-it-works" className="relative z-10 scroll-mt-24 bg-navy-950 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div className="mx-auto max-w-[1280px]">
-          <p className="text-center text-[11px] font-medium uppercase tracking-[0.2em] text-[#07070e]/40">
+          <p className="text-center text-[11px] font-medium uppercase tracking-[0.2em] text-white/50">
             How it works
           </p>
-          <h2 className="mt-3 text-center font-display text-3xl font-bold tracking-tight text-[#07070e] sm:text-4xl">
+          <h2 className="mt-3 text-center font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Three steps from resume to ranked matches
           </h2>
 
           <div className="relative mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-            <div className="pointer-events-none absolute left-7 top-8 bottom-8 w-px bg-[#07070e]/10 md:left-[16%] md:right-[16%] md:top-8 md:bottom-auto md:h-px md:w-auto" />
+            <div className="pointer-events-none absolute left-7 top-8 bottom-8 w-px bg-white/10 md:left-[16%] md:right-[16%] md:top-8 md:bottom-auto md:h-px md:w-auto" />
 
             {[
               {
@@ -335,11 +378,11 @@ export default function Landing() {
                     <Icon className="h-6 w-6" strokeWidth={1.75} />
                   </div>
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#07070e]/40">{item.step}</p>
-                    <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-[#07070e] sm:text-xl">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/50">{item.step}</p>
+                    <h3 className="mt-1 font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#07070e]/55 md:mx-auto">{item.body}</p>
+                    <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/60 md:mx-auto">{item.body}</p>
                   </div>
                 </motion.div>
               );
@@ -357,13 +400,13 @@ export default function Landing() {
         </p>
         <Link
           to="/register"
-          className="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-[#07070e] transition-transform duration-soft hover:scale-[1.02] active:scale-[0.98] sm:text-base"
+          className="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-white transition-transform duration-soft hover:scale-[1.02] active:scale-[0.98] sm:text-base"
         >
           Get Started Free
         </Link>
       </section>
 
-      <footer className="relative z-10 bg-[#07070e] px-4 py-10 sm:px-6 lg:px-8">
+      <footer className="relative z-10 bg-transparent px-4 py-10 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <Link to="/" className="font-display text-sm font-semibold tracking-tight text-white">
             Job Analyzer

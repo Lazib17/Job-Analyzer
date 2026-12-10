@@ -53,7 +53,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
         aria-labelledby={titleId}
         onClick={(event) => event.stopPropagation()}
         onSubmit={submit}
-        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#0c1014] p-5 shadow-soft sm:p-6"
+        className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-navy-950 p-5 shadow-soft sm:p-6"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -87,7 +87,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
                   }}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
                     selected
-                      ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950'
+                      ? 'bg-white text-navy-950'
                       : 'border border-white/10 bg-white/[0.04] text-white/60 hover:text-white'
                   }`}
                 >
@@ -101,7 +101,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
               onClick={() => setCustom(true)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
                 custom
-                  ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950'
+                  ? 'bg-white text-navy-950'
                   : 'border border-white/10 bg-white/[0.04] text-white/60 hover:text-white'
               }`}
             >
@@ -131,10 +131,10 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
             max="20"
             value={hours}
             onChange={(event) => setHours(Number(event.target.value))}
-            className="mt-3 w-full accent-emerald-400"
+            className="mt-3 w-full accent-white"
           />
         </label>
-        <p className="mt-2 text-sm text-emerald-200/80">About {weeks * hours} hours total</p>
+        <p className="mt-2 text-sm text-white/70">About {weeks * hours} hours total</p>
 
         <label className="mt-5 block text-sm text-white/60">
           Start date <span className="text-white/35">(optional)</span>
@@ -161,7 +161,7 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
                   onClick={() => toggleDay(day.id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium ${
                     selected
-                      ? 'bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950'
+                      ? 'bg-white text-navy-950'
                       : 'border border-white/10 text-white/55 hover:text-white'
                   }`}
                 >
@@ -172,12 +172,12 @@ export default function PlanBuilder({ skill, initial, generating, error, onClose
           </div>
         </fieldset>
 
-        {error && <p className="mt-4 text-sm text-red-400/90">{error}</p>}
+        {error && <p className="mt-4 text-sm text-white/80">{error}</p>}
 
         <button
           type="submit"
           disabled={generating}
-          className="mt-6 w-full rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3 text-sm font-semibold text-slate-950 disabled:opacity-60"
+          className="mt-6 w-full rounded-xl bg-gradient-to-r from-navy-500 to-white py-3 text-sm font-semibold text-slate-950 disabled:opacity-60"
         >
           {generating ? 'Building your plan…' : 'Generate plan'}
         </button>

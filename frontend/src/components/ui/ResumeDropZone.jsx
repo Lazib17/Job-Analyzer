@@ -19,7 +19,7 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-indigo-400/25 bg-indigo-500/[0.08] p-5"
+        className="rounded-2xl border border-white/15 bg-navy-800/40 p-5"
       >
         <div className="flex items-start gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-gradient text-white">
@@ -77,20 +77,20 @@ export default function ResumeDropZone({ resume, uploading, progress, onFile, on
       }}
       className={cn(
         'flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors duration-soft',
-        dragOver || uploading ? 'border-indigo-400/60 bg-indigo-500/10' : 'border-white/15 bg-white/[0.03] hover:border-indigo-400/40'
+        dragOver || uploading ? 'border-white/40 bg-navy-800/40' : 'border-white/15 bg-white/[0.03] hover:border-white/40'
       )}
     >
       <motion.div
         animate={uploading ? { rotate: 0 } : { rotate: [0, 0] }}
         className={cn(
           'mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04]',
-          uploading && 'border-indigo-400/40'
+          uploading && 'border-white/30'
         )}
       >
         {uploading ? (
-          <LoaderCircle className="h-5 w-5 animate-spin text-indigo-300" />
+          <LoaderCircle className="h-5 w-5 animate-spin text-navy-200" />
         ) : (
-          <FileUp className="h-5 w-5 text-indigo-300" strokeWidth={1.75} />
+          <FileUp className="h-5 w-5 text-navy-200" strokeWidth={1.75} />
         )}
       </motion.div>
       <p className="font-display text-sm font-semibold text-white">

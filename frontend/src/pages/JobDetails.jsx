@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { analyzeJob, getJob, reanalyzeJob, toggleFavorite, translateJobPage } from '../api/axios';
+import { usePageLanguage } from '../context/PageLanguage';
 import {
   AppShell,
   FadeInSection,
@@ -14,11 +15,11 @@ import SkeletonCard from '../components/ui/SkeletonCard';
 
 function platformBadge(platform = '') {
   const key = String(platform).toLowerCase();
-  if (key.includes('mynavi')) return 'bg-platform-mynavi/15 text-blue-300 border-platform-mynavi/30';
-  if (key.includes('forum')) return 'bg-platform-careerforum/15 text-indigo-300 border-platform-careerforum/30';
-  if (key.includes('career')) return 'bg-platform-careercross/15 text-amber-300 border-platform-careercross/30';
-  if (key.includes('wantedly')) return 'bg-platform-wantedly/15 text-rose-300 border-platform-wantedly/30';
-  if (key.includes('gaijin')) return 'bg-platform-gaijinpot/15 text-emerald-300 border-platform-gaijinpot/30';
+  if (key.includes('mynavi')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('forum')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('career')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('wantedly')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
+  if (key.includes('gaijin')) return 'bg-navy-700/70 text-navy-200 border-navy-500/30';
   return 'bg-white/10 text-white/50 border-white/15';
 }
 
@@ -77,6 +78,14 @@ const COPY = {
 
 function textValue(value) {
   if (Array.isArray(value)) return value.filter(Boolean).join('\n');
+  if (typeof value === 'string' && value.trim().startsWith('[')) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) return parsed.filter(Boolean).join('\n');
+    } catch {
+      return value;
+    }
+  }
   return value || '';
 }
 
@@ -85,7 +94,7 @@ function ChartTooltip({ active, payload, copy }) {
   const item = payload[0];
   const unit = item.value === 1 ? copy.oneSkill : copy.manySkills;
   return (
-    <div className="rounded-xl border border-white/10 bg-[#07070e]/80 px-3 py-2 text-xs text-white shadow-lift backdrop-blur-xl">
+    <div className="rounded-xl border border-white/10 bg-navy-950/80 px-3 py-2 text-xs text-white shadow-lift backdrop-blur-xl">
       <p className="font-medium text-white/90">{item.payload.name}</p>
       <p className="mt-0.5 text-white/55">{item.value} {unit}</p>
     </div>
@@ -116,9 +125,9 @@ function SkillsGapChart({ matched = 0, missing = 0, copy }) {
           </Bar>
           <defs>
             <linearGradient id="matchedGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#818cf8" />
-              <stop offset="50%" stopColor="#60a5fa" />
-              <stop offset="100%" stopColor="#7c3aed" />
+              <stop offset="0%" stopColor="#3557B5" />
+              <stop offset="50%" stopColor="#8FA6E0" />
+              <stop offset="100%" stopColor="#FFFFFF" />
             </linearGradient>
           </defs>
         </BarChart>
@@ -152,9 +161,9 @@ function ScoreRing({ score }) {
         />
         <defs>
           <linearGradient id="detailScoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#818cf8" />
-            <stop offset="50%" stopColor="#60a5fa" />
-            <stop offset="100%" stopColor="#c084fc" />
+            <stop offset="0%" stopColor="#3557B5" />
+            <stop offset="50%" stopColor="#8FA6E0" />
+            <stop offset="100%" stopColor="#D9E1F5" />
           </linearGradient>
         </defs>
       </svg>
@@ -170,12 +179,8 @@ export default function JobDetails() {
   const [job, setJob] = useState(null);
   const [loading, setLoading] = useState(true);
   const [analyzing, setAnalyzing] = useState(false);
-  const [language, setLanguage] = useState(() => {
-    const stored = sessionStorage.getItem('jobPageLanguage');
-    return stored === 'en' || stored === 'ja' ? stored : 'source';
-  });
+  const { language, setBusy } = usePageLanguage();
   const [translations, setTranslations] = useState({});
-  const [translating, setTranslating] = useState(false);
   const [translateError, setTranslateError] = useState('');
 
   useEffect(() => {
@@ -224,7 +229,7 @@ export default function JobDetails() {
     const cacheKey = `${id}:${language}`;
     if (translations[cacheKey]) return undefined;
     let cancelled = false;
-    setTranslating(true);
+    setBusy(true);
     setTranslateError('');
     translateJobPage(id, language)
       .then(({ data }) => {
@@ -239,12 +244,13 @@ export default function JobDetails() {
         }
       })
       .finally(() => {
-        if (!cancelled) setTranslating(false);
+        if (!cancelled) setBusy(false);
       });
     return () => {
       cancelled = true;
+      setBusy(false);
     };
-  }, [id, job, language, translations]);
+  }, [id, job, language, translations, setBusy]);
 
   const copy = COPY[language] || COPY.en;
   const translated = translations[`${id}:${language}`];
@@ -252,11 +258,6 @@ export default function JobDetails() {
   const matched = view?.matching_skills || [];
   const missing = view?.missing_skills || [];
 
-  const chooseLanguage = (next) => {
-    setLanguage(next);
-    setTranslateError('');
-    sessionStorage.setItem('jobPageLanguage', next);
-  };
   const hasAnalysis = job?.compatibility_score != null;
 
   const chartReady = useMemo(
@@ -295,36 +296,10 @@ export default function JobDetails() {
   return (
     <AppShell>
       <div className="mx-auto max-w-3xl space-y-8">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link to="/results" className="inline-flex items-center gap-1.5 text-sm text-white/45 hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> {copy.back}
-          </Link>
-          <div className="flex items-center gap-2" role="group" aria-label={copy.languageLabel}>
-            {[
-              ['en', 'English'],
-              ['ja', '日本語'],
-            ].map(([value, label]) => {
-              const selected = language === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => chooseLanguage(value)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
-                    selected
-                      ? 'bg-gradient-to-r from-indigo-400 to-violet-400 text-white'
-                      : 'border border-white/15 text-white/60 hover:text-white'
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        {translating && <p className="text-sm text-white/45">{copy.translating}</p>}
-        {translateError && <p className="text-sm text-red-400/90">{translateError}</p>}
+        <Link to="/results" className="inline-flex items-center gap-1.5 text-sm text-white/45 hover:text-white">
+          <ArrowLeft className="h-4 w-4" /> {copy.back}
+        </Link>
+        {translateError && <p className="text-sm text-white/80">{translateError}</p>}
 
         <PageHeader
           eyebrow={copy.eyebrow}
@@ -337,7 +312,7 @@ export default function JobDetails() {
                 onClick={handleFavorite}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-white/80 hover:bg-white/[0.06]"
               >
-                <Star className={`h-3.5 w-3.5 ${job.is_favorite ? 'fill-amber-400 text-amber-400' : ''}`} />
+                <Star className={`h-3.5 w-3.5 ${job.is_favorite ? 'fill-white text-white' : ''}`} />
                 {job.is_favorite ? copy.unsave : copy.save}
               </button>
               <button
@@ -369,13 +344,13 @@ export default function JobDetails() {
                 )}
               </div>
               <p className="mt-2 font-display text-lg font-semibold text-white">{view.company}</p>
-              {view.salary && <p className="mt-1 text-sm text-indigo-300">{view.salary}</p>}
+              {view.salary && <p className="mt-1 text-sm text-navy-200">{view.salary}</p>}
               {job.job_url && (
                 <a
                   href={job.job_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-indigo-300 hover:text-indigo-200"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm text-navy-200 hover:text-white"
                 >
                   {copy.original} <ExternalLink className="h-3.5 w-3.5" />
                 </a>
@@ -401,7 +376,7 @@ export default function JobDetails() {
 
               <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
-                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-300/70">
+                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white/70">
                     {copy.matchedSkills}
                   </p>
                   {matched.length > 0 ? (
@@ -409,7 +384,7 @@ export default function JobDetails() {
                       {matched.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs text-emerald-300"
+                          className="rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-xs text-white/80"
                         >
                           {skill}
                         </span>
@@ -420,7 +395,7 @@ export default function JobDetails() {
                   )}
                 </div>
                 <div>
-                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-red-300/70">
+                  <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">
                     {copy.missingSkills}
                   </p>
                   {missing.length > 0 ? (
@@ -428,7 +403,7 @@ export default function JobDetails() {
                       {missing.map((skill) => (
                         <span
                           key={skill}
-                          className="rounded-full border border-red-500/20 bg-red-500/10 px-2.5 py-1 text-xs text-red-300/80"
+                          className="rounded-full border border-white/15 bg-navy-900 px-2.5 py-1 text-xs text-white/80"
                         >
                           {skill}
                         </span>

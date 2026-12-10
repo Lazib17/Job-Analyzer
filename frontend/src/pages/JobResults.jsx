@@ -5,8 +5,10 @@ import {
   getRankedJobs,
   reanalyzeJob,
   toggleFavorite,
+  translateJobPage,
 } from '../api/axios';
 import JobCard from '../components/JobCard';
+import { usePageLanguage } from '../context/PageLanguage';
 import {
   AppShell,
   FadeInSection,
@@ -14,6 +16,55 @@ import {
   PageHeader,
 } from '../components/layout/AppShell';
 import { VetraButton, VetraCard, VetraInput, VetraSelect } from '../components/ui/vetra-ui';
+
+const COPY = {
+  en: {
+    eyebrow: 'Rankings',
+    title: 'Job results',
+    subtitle: (count) => `${count} jobs ranked by AI compatibility score.`,
+    scoreNext: 'Score next',
+    scoring: 'Scoring…',
+    search: 'Search',
+    searchPlaceholder: 'Filter by title, company...',
+    minScore: 'Min score',
+    any: 'Any',
+    favorites: 'Favorites only',
+    loading: 'Loading jobs...',
+    empty: 'No jobs found. Try searching for jobs first.',
+    noneToScore: 'No jobs to analyze. Search for jobs first.',
+    scored: (analyzed, remaining, reason) =>
+      `Scored ${analyzed} jobs. ${remaining} are still waiting. ${reason}`,
+    scoreFailed: 'The model could not score that listing.',
+    alreadyScored: 'Every job already has a score.',
+    bulkFailed: 'Bulk analysis failed',
+    analyzeFailed: 'Analysis failed',
+    reanalyzeFailed: 'Re-analysis failed',
+    favoriteFailed: 'Failed to update favorite',
+  },
+  ja: {
+    eyebrow: 'ランキング',
+    title: '求人結果',
+    subtitle: (count) => `AIの適合スコアで並べた求人 ${count} 件。`,
+    scoreNext: '次を採点',
+    scoring: '採点中…',
+    search: '検索',
+    searchPlaceholder: '職種や会社名で絞り込み',
+    minScore: '最低スコア',
+    any: '指定なし',
+    favorites: '保存済みのみ',
+    loading: '求人を読み込み中…',
+    empty: '求人がありません。先に検索してください。',
+    noneToScore: '分析する求人がありません。先に検索してください。',
+    scored: (analyzed, remaining, reason) =>
+      `${analyzed}件を採点しました。残り${remaining}件です。${reason}`,
+    scoreFailed: 'この求人を採点できませんでした。',
+    alreadyScored: 'すべての求人は採点済みです。',
+    bulkFailed: '一括分析に失敗しました',
+    analyzeFailed: '分析に失敗しました',
+    reanalyzeFailed: '再分析に失敗しました',
+    favoriteFailed: '保存の更新に失敗しました',
+  },
+};
 
 export default function JobResults() {
   const [jobs, setJobs] = useState([]);
@@ -25,10 +76,57 @@ export default function JobResults() {
     favorites_only: false,
     search_query: '',
   });
+  const { language, setBusy } = usePageLanguage();
+  const copy = COPY[language === 'ja' ? 'ja' : 'en'];
+  const [translations, setTranslations] = useState({});
 
   useEffect(() => {
     loadJobs();
   }, [filters]);
+
+  useEffect(() => {
+    if (language !== 'en' && language !== 'ja') return undefined;
+    const pending = jobs.filter((job) => !translations[`${job.id}:${language}`]);
+    if (!pending.length) return undefined;
+    let cancelled = false;
+    setBusy(true);
+    Promise.all(
+      pending.map((job) =>
+        translateJobPage(job.id, language)
+          .then(({ data }) => ({ id: job.id, data }))
+          .catch(() => ({ id: job.id, data: null }))
+      )
+    ).then((rows) => {
+      if (cancelled) return;
+      setTranslations((current) => {
+        const next = { ...current };
+        rows.forEach((row) => {
+          if (row.data) next[`${row.id}:${language}`] = row.data;
+        });
+        return next;
+      });
+      setBusy(false);
+    });
+    return () => {
+      cancelled = true;
+      setBusy(false);
+    };
+  }, [jobs, language, translations, setBusy]);
+
+  const displayJob = (job) => {
+    const translated = translations[`${job.id}:${language}`];
+    if (!translated) return job;
+    return {
+      ...job,
+      job_title: translated.job_title || job.job_title,
+      company: translated.company || job.company,
+      location: translated.location || job.location,
+      salary: translated.salary || job.salary,
+      missing_skills: translated.missing_skills?.length
+        ? translated.missing_skills
+        : job.missing_skills,
+    };
+  };
 
   const loadJobs = async ({ silent = false } = {}) => {
     if (!silent) setLoading(true);
@@ -52,7 +150,7 @@ export default function JobResults() {
       await toggleFavorite(id);
       loadJobs();
     } catch {
-      alert('Failed to update favorite');
+      alert(copy.favoriteFailed);
     }
   };
 
@@ -62,7 +160,7 @@ export default function JobResults() {
       await analyzeJob(id);
       loadJobs();
     } catch (err) {
-      alert(err.response?.data?.detail || 'Analysis failed');
+      alert(err.response?.data?.detail || copy.analyzeFailed);
     } finally {
       setAnalyzingId(null);
     }
@@ -75,16 +173,16 @@ export default function JobResults() {
       const failed = data.errors?.length || 0;
       const remaining = data.remaining ?? 0;
       if (!data.total) {
-        alert('No jobs to analyze. Search for jobs first.');
+        alert(copy.noneToScore);
       } else if (failed) {
-        const reason = data.errors[0]?.error || 'The model could not score that listing.';
-        alert(`Scored ${data.analyzed} jobs. ${remaining} are still waiting. ${reason}`);
+        const reason = data.errors[0]?.error || copy.scoreFailed;
+        alert(copy.scored(data.analyzed, remaining, reason));
       } else if (data.analyzed === 0) {
-        alert('Every job already has a score.');
+        alert(copy.alreadyScored);
       }
       await loadJobs({ silent: true });
     } catch (err) {
-      alert(err.response?.data?.detail || 'Bulk analysis failed');
+      alert(err.response?.data?.detail || copy.bulkFailed);
     } finally {
       setScoring(false);
     }
@@ -96,7 +194,7 @@ export default function JobResults() {
       await reanalyzeJob(id);
       loadJobs();
     } catch (err) {
-      alert(err.response?.data?.detail || 'Re-analysis failed');
+      alert(err.response?.data?.detail || copy.reanalyzeFailed);
     } finally {
       setAnalyzingId(null);
     }
@@ -106,12 +204,12 @@ export default function JobResults() {
     <AppShell>
       <div className="max-w-6xl mx-auto">
         <PageHeader
-          eyebrow="Rankings"
-          title="Job results"
-          subtitle={`${jobs.length} jobs ranked by AI compatibility score.`}
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          subtitle={copy.subtitle(jobs.length)}
           actions={
             <VetraButton onClick={handleAnalyzeAll} loading={scoring}>
-              {scoring ? 'Scoring 3 jobs…' : 'Score next 3'}
+              {scoring ? copy.scoring : copy.scoreNext}
             </VetraButton>
           }
         />
@@ -120,19 +218,19 @@ export default function JobResults() {
           <VetraCard className="mb-8 flex flex-wrap gap-4 items-end">
             <div className="flex-1 min-w-[200px]">
               <VetraInput
-                label="Search"
-                placeholder="Filter by title, company..."
+                label={copy.search}
+                placeholder={copy.searchPlaceholder}
                 value={filters.search_query}
                 onChange={(e) => setFilters({ ...filters, search_query: e.target.value })}
               />
             </div>
             <div className="w-full sm:w-40">
               <VetraSelect
-                label="Min score"
+                label={copy.minScore}
                 value={filters.min_score}
                 onChange={(e) => setFilters({ ...filters, min_score: e.target.value })}
               >
-                <option value="">Any</option>
+                <option value="">{copy.any}</option>
                 <option value="40">40%+</option>
                 <option value="60">60%+</option>
                 <option value="80">80%+</option>
@@ -144,20 +242,20 @@ export default function JobResults() {
                 id="fav"
                 checked={filters.favorites_only}
                 onChange={(e) => setFilters({ ...filters, favorites_only: e.target.checked })}
-                className="w-4 h-4 accent-violet-500"
+                className="w-4 h-4 accent-white"
               />
               <label htmlFor="fav" className="text-sm text-white/50">
-                Favorites only
+                {copy.favorites}
               </label>
             </div>
           </VetraCard>
         </FadeInSection>
 
         {loading ? (
-          <LoadingState message="Loading jobs..." />
+          <LoadingState message={copy.loading} />
         ) : jobs.length === 0 ? (
           <VetraCard className="text-center py-20">
-            <p className="text-white/40">No jobs found. Try searching for jobs first.</p>
+            <p className="text-white/40">{copy.empty}</p>
           </VetraCard>
         ) : (
           <FadeInSection delay={0.15}>
@@ -165,7 +263,7 @@ export default function JobResults() {
               {jobs.map((job) => (
                 <div key={job.id} className="relative">
                   <JobCard
-                    job={job}
+                    job={displayJob(job)}
                     onFavorite={handleFavorite}
                     onAnalyze={handleAnalyze}
                     analyzing={analyzingId === job.id}

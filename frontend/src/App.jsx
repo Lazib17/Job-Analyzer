@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import AmbientBackground from './components/three/AmbientBackground';
+import { PageLanguageProvider } from './context/PageLanguage';
 import Dashboard from './pages/Dashboard';
 import JobDetails from './pages/JobDetails';
 import JobResults from './pages/JobResults';
@@ -32,6 +34,8 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <PageLanguageProvider>
+      <AmbientBackground />
       {user && <Navbar user={user} onLogout={handleLogout} />}
       <Routes>
         <Route path="/login" element={user ? <Navigate to="/" /> : <Login onLogin={handleLogin} />} />
@@ -54,6 +58,7 @@ export default function App() {
         <Route path="/jobs/:id" element={<ProtectedRoute user={user}><JobDetails /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
+      </PageLanguageProvider>
     </BrowserRouter>
   );
 }

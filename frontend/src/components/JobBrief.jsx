@@ -22,7 +22,7 @@ export default function JobBrief({ job, language }) {
           {brief.chips.map((chip) => (
             <span
               key={chip}
-              className="rounded-full border border-indigo-300/30 bg-indigo-400/10 px-3 py-1 text-xs text-indigo-100"
+              className="rounded-full border border-white/40 bg-transparent px-3 py-1 text-xs text-white"
             >
               {chip}
             </span>
@@ -33,7 +33,7 @@ export default function JobBrief({ job, language }) {
       <Block title={brief.labels.summary}>
         {brief.summary ? (
           <p className="flex gap-2 text-sm leading-relaxed text-white/75">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" strokeWidth={1.75} />
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-navy-200" strokeWidth={1.75} />
             <span>{brief.summary}</span>
           </p>
         ) : (
@@ -53,13 +53,13 @@ export default function JobBrief({ job, language }) {
             <div className="space-y-1 text-sm text-white/75">
               {brief.starts && (
                 <p className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-emerald-300" strokeWidth={1.75} />
+                  <Calendar className="h-4 w-4 text-white/80" strokeWidth={1.75} />
                   {brief.labels.starts}: {brief.starts}
                 </p>
               )}
               {brief.deadline && (
                 <p className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-amber-300" strokeWidth={1.75} />
+                  <Calendar className="h-4 w-4 text-white/70" strokeWidth={1.75} />
                   {brief.labels.deadline}: {brief.deadline}
                 </p>
               )}
@@ -92,7 +92,7 @@ export default function JobBrief({ job, language }) {
           <ul className="space-y-2">
             {brief.other.map((item) => (
               <li key={item} className="flex gap-2 text-sm leading-relaxed text-white/70">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-300" />
                 <span>{item}</span>
               </li>
             ))}

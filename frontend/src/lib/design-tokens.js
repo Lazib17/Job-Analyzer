@@ -1,33 +1,32 @@
 /**
  * Design tokens for JS consumers (Recharts, Framer Motion, inline styles).
- * Keep in sync with tailwind.config.js / index.css.
+ * Navy, black, and white only.
  */
 
 export const colors = {
   surface: {
-    950: '#06080a',
-    900: '#0b0f12',
-    800: '#12181d',
-    700: '#1a2229',
-    600: '#243039',
+    950: '#05070D',
+    900: '#0A1330',
+    800: '#10204A',
+    700: '#1A2F66',
+    600: '#24408A',
   },
   brand: {
-    DEFAULT: '#14b8a6',
-    300: '#5eead4',
-    400: '#2dd4bf',
-    500: '#14b8a6',
-    600: '#0d9488',
-    700: '#0f766e',
-    emerald: '#34d399',
-    glow: 'rgba(20, 184, 166, 0.35)',
-    soft: 'rgba(20, 184, 166, 0.12)',
+    DEFAULT: '#3557B5',
+    300: '#8FA6E0',
+    400: '#5E7CCB',
+    500: '#3557B5',
+    600: '#24408A',
+    700: '#1A2F66',
+    glow: 'rgba(143, 166, 224, 0.35)',
+    soft: 'rgba(53, 87, 181, 0.12)',
   },
   platform: {
-    mynavi: '#3b82f6',
-    careercross: '#f59e0b',
-    wantedly: '#f43f5e',
-    careerforum: '#6366f1',
-    gaijinpot: '#22c55e',
+    mynavi: '#5E7CCB',
+    careercross: '#8FA6E0',
+    wantedly: '#B3C3EA',
+    careerforum: '#3557B5',
+    gaijinpot: '#24408A',
   },
   white: {
     full: '#ffffff',
@@ -40,34 +39,22 @@ export const colors = {
   },
 };
 
-/** Brand gradient stops for Recharts / SVG */
 export const brandGradientStops = [
-  { offset: '0%', color: colors.brand[700] },
-  { offset: '45%', color: colors.brand[500] },
-  { offset: '100%', color: colors.brand.emerald },
+  { offset: '0%', color: '#3557B5' },
+  { offset: '100%', color: '#8FA6E0' },
 ];
 
-/** Score → color helper for match badges */
 export function scoreColor(score) {
   if (score == null) return colors.white[30];
-  if (score >= 80) return colors.brand.emerald;
-  if (score >= 60) return colors.brand[500];
-  if (score >= 40) return '#f59e0b';
-  return '#f43f5e';
+  if (score >= 80) return '#FFFFFF';
+  if (score >= 60) return '#8FA6E0';
+  return '#3557B5';
 }
 
-/** Normalize platform name → badge color */
-export function platformColor(platform = '') {
-  const key = String(platform).toLowerCase().replace(/\s+/g, '');
-  if (key.includes('mynavi')) return colors.platform.mynavi;
-  if (key.includes('forum')) return colors.platform.careerforum;
-  if (key.includes('careercross') || key.includes('cross')) return colors.platform.careercross;
-  if (key.includes('wantedly')) return colors.platform.wantedly;
-  if (key.includes('gaijin')) return colors.platform.gaijinpot;
-  return colors.brand[500];
+export function platformColor() {
+  return '#5E7CCB';
 }
 
-/** Shared Framer Motion presets */
 export const motionPresets = {
   fadeUp: {
     initial: { opacity: 0, y: 16 },
@@ -82,11 +69,11 @@ export const motionPresets = {
     transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] },
   },
   hoverLift: {
-    whileHover: { scale: 1.02, y: -2 },
+    whileHover: { y: -2 },
     whileTap: { scale: 0.98 },
     transition: { duration: 0.18 },
   },
   stagger: {
-    animate: { transition: { staggerChildren: 0.08 } },
+    animate: { transition: { staggerChildren: 0.04 } },
   },
 };

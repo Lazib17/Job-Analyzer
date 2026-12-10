@@ -1,29 +1,7 @@
 import { motion } from 'framer-motion';
 
 export function AtmosphericBackground() {
-  return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-[#07070e]" />
-
-      <motion.div
-        className="absolute -top-[20%] left-1/2 h-[50vh] w-[90vw] max-w-[900px] -translate-x-1/2 rounded-full bg-indigo-700/[0.14] blur-[120px]"
-        animate={{ opacity: [0.4, 0.7, 0.4], x: ['-50%', '-48%', '-50%'] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute -bottom-[15%] -right-[10%] h-[45vh] w-[60vw] max-w-[600px] rounded-full bg-violet-600/[0.1] blur-[100px]"
-        animate={{ opacity: [0.3, 0.55, 0.3], scale: [1, 1.05, 1] }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-      />
-      <motion.div
-        className="absolute top-[30%] -left-[15%] h-[35vh] w-[40vw] rounded-full bg-blue-600/[0.08] blur-[90px]"
-        animate={{ opacity: [0.25, 0.45, 0.25] }}
-        transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut', delay: 4 }}
-      />
-
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,#07070e_75%)] opacity-60" />
-    </div>
-  );
+  return null;
 }
 
 export function AppShell({ children }) {
