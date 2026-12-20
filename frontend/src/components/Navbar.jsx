@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Briefcase, ChevronDown, FileText, LayoutDashboard, LogOut, Search, Settings, User } from 'lucide-react';
+import { Briefcase, ChevronDown, FileText, GraduationCap, LayoutDashboard, LogOut, Search, Settings, User } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import LanguageToggle from './LanguageToggle';
@@ -10,6 +10,7 @@ const APP_NAV_ITEMS = [
   { to: '/upload', label: 'Upload CV', ja: '履歴書', icon: FileText },
   { to: '/search', label: 'Search', ja: '検索', icon: Search },
   { to: '/results', label: 'Results', ja: '結果', icon: Briefcase },
+  { to: '/study-plan', label: 'StudyPlan', ja: '学習プラン', icon: GraduationCap },
 ];
 
 const PUBLIC_LINKS = [

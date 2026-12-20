@@ -20,7 +20,6 @@ import {
   SectionTitle,
 } from '../components/layout/AppShell';
 import JobCard from '../components/ui/JobCard';
-import ImproveSkills from '../components/ImproveSkills';
 import CvPreview from '../components/ui/CvPreview';
 import ResumeDropZone from '../components/ui/ResumeDropZone';
 import SkeletonCard from '../components/ui/SkeletonCard';
@@ -246,7 +245,18 @@ export default function Dashboard() {
         </FadeInSection>
 
         <FadeInSection>
-          <ImproveSkills hasResume={Boolean(resume)} />
+          <SectionTitle>Improve Your Skills</SectionTitle>
+          <div className="flex flex-col gap-4 rounded-3xl border border-white/[0.07] bg-navy-900/70 p-6 shadow-soft sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-xl text-sm leading-relaxed text-white/70">
+              Build a study plan from the skills your matched jobs are missing.
+            </p>
+            <Link
+              to="/study-plan"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-white px-5 text-sm font-semibold text-ink hover:bg-white/90"
+            >
+              Continue
+            </Link>
+          </div>
         </FadeInSection>
 
         <FadeInSection>

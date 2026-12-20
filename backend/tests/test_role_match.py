@@ -44,3 +44,13 @@ def test_city_filter_uses_city_and_prefecture_names():
     assert not city_fits("東京都", "Kyoto")
     assert city_fits("大阪", "Any")
     assert not city_fits("日本", "Osaka")
+
+
+def test_several_cities_keep_a_listing_from_any_of_them():
+    from utils.city_match import cities_fit
+
+    assert cities_fit("東京都", ["Tokyo", "Osaka"])
+    assert cities_fit("大阪市", ["Tokyo", "Osaka"])
+    assert not cities_fit("東京都", ["Kyoto", "Osaka"])
+    assert cities_fit("福岡", ["Any", "Tokyo"])
+    assert cities_fit("広島", [])

@@ -14,11 +14,11 @@ _CHOICE_RANK = {
     "native": 5,
 }
 
-# First match wins.
+# First match wins. Career Forum uses "fluent" for working Japanese, below its own "native".
 _JOB_PATTERNS = (
     (re.compile(r"not required|no japanese|\bnone\b"), 0),
-    (re.compile(r"native|fluent|\bn1\b"), 5),
-    (re.compile(r"business"), 4),
+    (re.compile(r"native|\bn1\b"), 5),
+    (re.compile(r"fluent|business"), 4),
     (re.compile(r"intermediate|\bn2\b"), 3),
     (re.compile(r"conversational|daily|\bn3\b|\bn4\b|\bn5\b|basic"), 2),
 )

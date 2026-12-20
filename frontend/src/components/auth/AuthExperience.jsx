@@ -1,10 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, ArrowRight, Check, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import GoogleSignInButton from '@/components/auth/GoogleSignInButton';
 import ShaderBackground from '@/components/three/ShaderBackground';
+import { useWebGLAllowed } from '@/components/three/useWebGLAllowed';
 import { cn } from '@/lib/utils';
+
+const AuthScene = lazy(() => import('@/components/three/AuthScene'));
 
 const focusGlow = 'shadow-[0_0_0_3px_rgba(255,255,255,0.16)]';
 const successGlow = 'shadow-[0_0_0_3px_rgba(255,255,255,0.12)]';
@@ -105,6 +108,7 @@ export function AuthExperience({
   serverError = '',
 }) {
   const navigate = useNavigate();
+  const webgl = useWebGLAllowed();
   const isLogin = mode === 'login';
 
   const [form, setForm] = useState({
@@ -159,7 +163,13 @@ export function AuthExperience({
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden font-sans text-white">
-      <ShaderBackground presetKey="orb" />
+      <ShaderBackground presetKey="midnight" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-y-0 right-0 z-0 hidden w-[55vw] max-w-[900px] lg:block"
+      >
+        <Suspense fallback={null}>{webgl && <AuthScene />}</Suspense>
+      </div>
 
       <header className="relative z-10 mx-auto flex w-full max-w-[440px] items-center px-4 pt-8">
         <Link to="/" className="font-display text-sm font-semibold tracking-tight text-white">

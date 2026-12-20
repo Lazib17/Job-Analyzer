@@ -23,7 +23,7 @@ from models.scraped_job import ScrapedJob
 from models.user import UserResponse
 from utils.auth import get_current_user
 from utils.japanese_search import job_fits_japanese_level
-from utils.city_match import city_fits
+from utils.city_match import cities_fit
 from utils.role_match import arrangement_fits, experience_fits, title_matches
 from utils.job_merge import merge_and_deduplicate
 from utils.job_storage import scraped_job_to_db_row
@@ -144,7 +144,7 @@ async def search_jobs(
         if title_matches(job.job_title, search.job_titles)
         and job_fits_japanese_level(job.japanese_level, search.japanese_level)
         and arrangement_fits(job.location, job.remote_option, search.location)
-        and city_fits(job.location, search.city)
+        and cities_fit(job.location, search.cities)
         and experience_fits(job.job_title, search.experience_level)
     ]
     if not merged_jobs:
@@ -163,7 +163,11 @@ async def search_jobs(
         {
             "user_id": str(current_user.id),
             "job_title": search.job_title,
-            "location": search.location if search.city == "Any" else f"{search.location} · {search.city}",
+            "location": (
+                search.location
+                if search.cities == ["Any"]
+                else f"{search.location} · {', '.join(search.cities)}"
+            ),
             "results_count": len(saved_jobs),
         },
     )

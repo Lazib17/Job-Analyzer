@@ -9,6 +9,7 @@ import JobSearch from './pages/JobSearch';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import StudyPlan from './pages/StudyPlan';
 import UploadResume from './pages/UploadResume';
 
 function ProtectedRoute({ user, children }) {
@@ -53,6 +54,7 @@ export default function App() {
         <Route path="/upload" element={<ProtectedRoute user={user}><UploadResume /></ProtectedRoute>} />
         <Route path="/search" element={<ProtectedRoute user={user}><JobSearch /></ProtectedRoute>} />
         <Route path="/results" element={<ProtectedRoute user={user}><JobResults /></ProtectedRoute>} />
+        <Route path="/study-plan" element={<ProtectedRoute user={user}><StudyPlan /></ProtectedRoute>} />
         <Route path="/jobs/:id" element={<ProtectedRoute user={user}><JobDetails /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>

@@ -55,6 +55,7 @@ class JobSearchRequest(BaseModel):
     job_titles: list[str] = Field(default_factory=list, max_length=4)
     location: str = Field(default="Any", description="Remote, On-site, Hybrid, or Any")
     city: str = Field(default="Any", description="Japanese city, or Any")
+    cities: list[str] = Field(default_factory=list, description="One or more Japanese cities")
     experience_level: Optional[str] = Field(
         default=None, description="e.g. entry, mid, senior"
     )
@@ -127,7 +128,28 @@ class JobSearchRequest(BaseModel):
             raise ValueError("Choose up to 4 positions")
         self.job_titles = chosen
         self.job_title = ", ".join(chosen)
+        self.cities = _chosen_cities(self.cities, self.city)
+        self.city = self.cities[0] if len(self.cities) == 1 else "Any"
         return self
+
+
+def _chosen_cities(cities: list[str], city: str) -> list[str]:
+    from utils.city_match import CITY_NAMES
+
+    allowed = {item.lower(): item for item in CITY_NAMES}
+    raw = [item.strip() for item in cities if item and item.strip()]
+    if not raw:
+        raw = [city]
+    chosen: list[str] = []
+    for item in raw:
+        match = allowed.get(item.lower())
+        if match is None:
+            raise ValueError("city must be one of: " + ", ".join(CITY_NAMES))
+        if match not in chosen:
+            chosen.append(match)
+    if "Any" in chosen:
+        return ["Any"]
+    return chosen or ["Any"]
 
 
 class JobWithAnalysis(JobResponse):

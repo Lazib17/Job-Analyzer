@@ -33,3 +33,10 @@ def city_fits(location: Optional[str], city: str) -> bool:
     if choice == "Kyoto" and ("東京都" in text or "tokyo" in lowered):
         return "kyoto" in lowered or "京都府" in text
     return any(token in lowered or token in text for token in tokens)
+
+
+def cities_fit(location: Optional[str], cities: list[str]) -> bool:
+    """Keep a listing that matches any selected city. Any, or an empty list, keeps all."""
+    if not cities or "Any" in cities:
+        return True
+    return any(city_fits(location, city) for city in cities)

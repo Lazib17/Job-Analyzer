@@ -20,9 +20,11 @@ def test_intermediate_includes_n2_and_excludes_business():
     assert not job_fits_japanese_level("Business Japanese", "Intermediate")
 
 
-def test_business_excludes_native_and_fluent():
+def test_business_includes_fluent_and_excludes_native():
     assert job_fits_japanese_level("Business Japanese", "Business level")
-    assert not job_fits_japanese_level("Fluent Japanese", "Business level")
+    assert job_fits_japanese_level("Fluent Japanese", "Business level")
+    assert job_fits_japanese_level("Fluent", "Business level")
+    assert not job_fits_japanese_level("Native", "Business level")
     assert not job_fits_japanese_level("N1", "Business level")
 
 

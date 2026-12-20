@@ -367,7 +367,7 @@ export default function Landing() {
         </p>
         <Link
           to="/register"
-          className="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-white transition-transform duration-soft hover:scale-[1.02] active:scale-[0.98] sm:text-base"
+          className="mt-8 inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink transition-transform duration-soft hover:bg-white/90 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
         >
           Get Started Free
         </Link>
